@@ -115,7 +115,7 @@ public:
       Bind(wxEVT_MOTION, &DrumPad::OnMove, this);
       Bind(wxEVT_MOUSE_CAPTURE_LOST, [this](wxMouseCaptureLostEvent &) { m_maybeDrag = m_dragging = false; });
       Bind(wxEVT_RIGHT_DOWN, [this](wxMouseEvent &) { if(m_owner->pad(m_i).loaded()) m_owner->padCleared(m_i); });
-      SetToolTip(wxT("Click to choose a sound file, or drop one here. Drag a pad onto another to swap them. Right-click clears. SYNTH designs a synthesised hit for the pad."));
+      SetToolTip(wxT("Click to choose a sound file, or drop one here. Drag a pad onto another to swap them. Right-click clears. SYNTH designs a synthesised hit for the pad, or reopens the one it made so you can tweak it."));
       // dropping files on one pad: the first goes here, the rest follow on the next pads
       struct DT : public wxFileDropTarget
       {
@@ -249,7 +249,7 @@ DrumBuilder::DrumBuilder(wxWindow *parent, MyPanel *main, Proph2000 *proph, Audi
    ThemedButton *sort = new ThemedButton(this, wxID_ANY, wxT("Sort by drum type"), wxDefaultPosition, wxSize(170, 32));
    ThemedButton *clear = new ThemedButton(this, wxID_ANY, wxT("Clear all"), wxDefaultPosition, wxSize(110, 32));
    ThemedButton *synkit = new ThemedButton(this, wxID_ANY, wxT("Synthesise a kit"), wxDefaultPosition, wxSize(170, 32));
-   synkit->SetToolTip(wxT("Fills the pads with synthesised hits (kicks, snares, toms, hats, clap, percussion). Press again for a different kit. Each pad's SYN key tweaks one hit."));
+   synkit->SetToolTip(wxT("Fills the pads with a synthesised kit: choose Synth, 808, 909, TR-606, DMX or LinnDrum style. Choose again for a variation. Each pad's SYNTH key tweaks its hit."));
    ThemedButton *synone = new ThemedButton(this, wxID_ANY, wxT("Synthesise a sound"), wxDefaultPosition, wxSize(190, 32));
    synkit->SetName(wxT("accent-teal")); synone->SetName(wxT("accent-teal"));
    synone->SetToolTip(wxT("Designs one synthesised hit for the first empty pad. To choose the pad yourself, press 'Synthesise a hit' inside an empty pad."));
@@ -260,7 +260,14 @@ DrumBuilder::DrumBuilder(wxWindow *parent, MyPanel *main, Proph2000 *proph, Audi
    files->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { chooseFiles(); });
    sort->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { sortByType(); });
    clear->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { clearAll(); });
-   synkit->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { synthKit(); });
+   synkit->Bind(wxEVT_BUTTON, [this, synkit](wxCommandEvent &)
+   {
+      static const wchar_t *label[DS::ST_COUNT] = { L"Synth kit", L"808 style", L"909 style", L"TR-606 style", L"DMX style", L"LinnDrum style" };
+      wxMenu menu;
+      for(int s = 0; s < DS::ST_COUNT; s++) menu.Append(wxID_HIGHEST + 1 + s, label[s]);
+      const int got = synkit->GetPopupMenuSelectionFromUser(menu, wxPoint(0, synkit->GetSize().y));
+      if(got != wxID_NONE) synthKit(got - wxID_HIGHEST - 1);
+   });
    synone->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { synthNext(); });
 
    wxGridSizer *grid = new wxGridSizer(4, 4, 10, 10);
@@ -322,7 +329,7 @@ DrumBuilder::DrumBuilder(wxWindow *parent, MyPanel *main, Proph2000 *proph, Audi
    if(getenv("P2K_DRUM_SYNTH"))                      // developer aid: fill the pads with a synthesised kit (and open pad N's synth window)
    {
       wxTimer *tm = new wxTimer(this);
-      Bind(wxEVT_TIMER, [this](wxTimerEvent &) { synthKit(); }, tm->GetId());
+      Bind(wxEVT_TIMER, [this](wxTimerEvent &) { const char *st = getenv("P2K_DRUM_STYLE"); synthKit(st ? atoi(st) : 0); }, tm->GetId());
       tm->StartOnce(2500);
    }
    if(const char *lo = getenv("P2K_DRUM_LAYOUT")) m_layout->SetSelection(atoi(lo));          // developer aid
@@ -478,7 +485,7 @@ void DrumBuilder::loadFolder(const wxString &dir)
 }
 
 // a synthesised hit becomes a pad like any loaded file (the audio is already 12-bit)
-void DrumBuilder::padData(int i, const std::vector<uint16_t> &words, unsigned rate, const wxString &name)
+void DrumBuilder::padData(int i, const std::vector<uint16_t> &words, unsigned rate, const wxString &name, const DS::Params *synth)
 {
    Pad p; p.path = wxEmptyString; p.name = name; p.orig = words; p.origRate = rate;
    wxString why; p.sugg = Scan::suggestRate(&p.orig[0], (uint32_t)p.orig.size(), p.origRate, why);
@@ -490,6 +497,7 @@ void DrumBuilder::padData(int i, const std::vector<uint16_t> &words, unsigned ra
       for(size_t j = i0; j < i1 && j < p.orig.size(); j++) pk = std::max(pk, std::abs((int)p.orig[j] - 2048));
       p.peaks[k] = std::min(1.0f, pk / 2048.0f * 1.15f);
    }
+   if(synth) { p.synth = true; p.sp = *synth; }
    m_pad[i] = p;
 }
 
@@ -501,27 +509,23 @@ void DrumBuilder::synthNext(void)
 
 void DrumBuilder::padSynth(int i)
 {
-   DrumSynthDlg dlg(this, m_audio, i);
-   if(dlg.ShowModal() == wxID_OK && !dlg.words().empty()) { padData(i, dlg.words(), DS::RATE, dlg.hitName()); refreshAll(); }
+   const bool edit = m_pad[i].synth;                 // a pad the synth made opens on its own sound; anything else starts fresh
+   DrumSynthDlg dlg(this, m_audio, i, edit ? &m_pad[i].sp : NULL);
+   if(dlg.ShowModal() == wxID_OK && !dlg.words().empty()) { padData(i, dlg.words(), DS::RATE, dlg.hitName(), &dlg.params()); refreshAll(); }
 }
 
-// the usual kit: 2 kicks, 2 snares, clap, perc rim, closed + open + pedal hat, 4 toms/syn toms, 2 percussion
-void DrumBuilder::synthKit(void)
+// sixteen synthesised hits in one style (DS::kitPad holds the layouts)
+void DrumBuilder::synthKit(int style)
 {
-   static const int order[16] = { DS::T_KICK, DS::T_KICK, DS::T_SNARE, DS::T_SNARE, DS::T_CLAP, DS::T_PERC, DS::T_HAT, DS::T_HAT,
-                                  DS::T_HAT, DS::T_TOM, DS::T_TOM, DS::T_SYNTOM, DS::T_SYNTOM, DS::T_PERC, DS::T_PERC, DS::T_SYNTOM };
    static unsigned roll = 1;
    wxBusyCursor busy;
    roll += 7;
    for(int i = 0; i < 16; i++)
    {
-      DS::Params p; DS::randomise(order[i], roll * 31 + (unsigned)i * 977u, p);
-      if(i == 6) p.k[2] = 0.08f;                                    // closed hat: short
-      if(i == 8) p.k[2] = 0.75f;                                    // open hat: long
-      if(i == 9 || i == 10) p.k[0] = 0.25f + 0.3f * (i - 9);        // toms spread in pitch
+      DS::Params p; DS::kitPad(style, i, roll, p);
       std::vector<float> d; DS::render(p, d);
       std::vector<uint16_t> w; DS::toWords(d, w);
-      padData(i, w, DS::RATE, wxString::Format(wxT("SYN %s %d"), wxString::FromUTF8(DS::typeName(order[i])), i + 1));
+      padData(i, w, DS::RATE, wxString::Format(wxT("%s %s %d"), wxString::FromUTF8(DS::styleName(style)), wxString::FromUTF8(DS::typeName(p.type)), i + 1), &p);
    }
    refreshAll();
 }

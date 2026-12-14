@@ -1,6 +1,7 @@
 #ifndef __DRUMBUILDERH__
 #define __DRUMBUILDERH__
 
+#include "drumsynth.h"
 #include <wx/wx.h>
 #include <vector>
 #include <stdint.h>
@@ -28,6 +29,8 @@ public:
       unsigned origRate = 0;
       int sugg = 1;                                   // suggested rate index 0..2
       std::vector<float> peaks;                       // for the mini picture
+      bool synth = false;                             // made by the drum synth: SYNTH reopens these settings
+      DS::Params sp;
       bool loaded() const { return !orig.empty(); }
    };
    static int keyOfPad(int i) { return 36 + i; }      // C1 upwards (the single-hit layout)
@@ -41,7 +44,7 @@ public:
    void padSwap(int a, int b);
    void synthNext(void);                                // the synth window for the first empty pad
    void padSynth(int i);                                // opens the drum synthesiser for this pad
-   void padData(int i, const std::vector<uint16_t> &words, unsigned rate, const wxString &name);
+   void padData(int i, const std::vector<uint16_t> &words, unsigned rate, const wxString &name, const DS::Params *synth = NULL);
 
 private:
    MyPanel *m_main;
@@ -67,7 +70,7 @@ private:
    void loadLayered(const wxArrayString &files);      // groups files into drums with a soft and a hard layer
    void chooseFiles(void);
    void sortByType(void);
-   void synthKit(void);                               // fills every pad with a synthesised hit
+   void synthKit(int style);                          // fills every pad with a synthesised hit
    void clearAll(void);
    void plan(void);                                   // rates and the length cap that make everything fit; updates the bars
    unsigned wordsFor(int i) const;

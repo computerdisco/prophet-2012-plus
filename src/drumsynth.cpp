@@ -7,12 +7,18 @@ namespace DS
 {
 static const double TWO_PI = 6.283185307179586;
 
-Params::Params() : type(T_KICK), seed(1) { for(int i = 0; i < NUM_MACROS; i++) k[i] = 0.5f; }
+Params::Params() : type(T_KICK), seed(1), style(ST_SYN), model(0) { for(int i = 0; i < NUM_MACROS; i++) k[i] = 0.5f; }
 
 const char *typeName(int t)
 {
-   static const char *n[T_COUNT] = { "KICK", "SNARE", "TOM", "SYN TOM", "HAT", "CLAP", "PERC", "808 KICK" };
+   static const char *n[T_COUNT] = { "KICK", "SNARE", "TOM", "SYN TOM", "HAT", "CLAP", "PERC", "808 KICK", "RIM", "COWBELL", "CYMBAL", "SHAKER", "CONGA" };
    return n[t];
+}
+
+const char *styleName(int s)
+{
+   static const char *n[ST_COUNT] = { "SYN", "808", "909", "606", "DMX", "LINN" };
+   return n[s];
 }
 
 const char *macroLabel(int t, int i)
@@ -25,7 +31,12 @@ const char *macroLabel(int t, int i)
       { "PITCH", "METAL", "DECAY", "NOISE", "BRIGHT", "DRIVE" },
       { "SPREAD", "TAIL", "DECAY", "NOISE", "TONE", "DRIVE" },
       { "PITCH", "RATIO", "DECAY", "NOISE", "TONE", "DRIVE" },
-      { "PITCH", "PUNCH", "DECAY", "CLICK", "TONE", "DRIVE" } };
+      { "PITCH", "PUNCH", "DECAY", "CLICK", "TONE", "DRIVE" },
+      { "PITCH", "-", "DECAY", "CLICK", "TONE", "DRIVE" },
+      { "PITCH", "-", "DECAY", "-", "TONE", "DRIVE" },
+      { "PITCH", "-", "DECAY", "NOISE", "BRIGHT", "DRIVE" },
+      { "PITCH", "-", "DECAY", "-", "BRIGHT", "DRIVE" },
+      { "PITCH", "SWEEP", "DECAY", "NOISE", "TONE", "DRIVE" } };
    return l[t][i];
 }
 
@@ -39,9 +50,15 @@ void defaults(int t, Params &p)
       { 0.50f, 0.60f, 0.20f, 0.55f, 0.70f, 0.10f },     // hat
       { 0.50f, 0.50f, 0.40f, 0.80f, 0.50f, 0.10f },     // clap
       { 0.50f, 0.40f, 0.35f, 0.10f, 0.40f, 0.10f },     // perc
-      { 0.30f, 0.55f, 0.55f, 0.20f, 0.25f, 0.20f } };   // 808 kick
+      { 0.30f, 0.55f, 0.55f, 0.20f, 0.25f, 0.20f },     // 808 kick
+      { 0.50f, 0.50f, 0.50f, 0.50f, 0.50f, 0.10f },     // rim, cowbell, cymbal, shaker, conga
+      { 0.50f, 0.50f, 0.50f, 0.50f, 0.50f, 0.10f },
+      { 0.50f, 0.50f, 0.50f, 0.50f, 0.50f, 0.10f },
+      { 0.50f, 0.50f, 0.50f, 0.50f, 0.50f, 0.10f },
+      { 0.50f, 0.50f, 0.50f, 0.50f, 0.50f, 0.10f } };
    p.type = t;
-   for(int i = 0; i < NUM_MACROS; i++) p.k[i] = d[t][i];
+   p.model = 0;
+   for(int i = 0; i < NUM_MACROS; i++) p.k[i] = p.style == ST_SYN ? d[t][i] : (i == 5 ? 0.1f : 0.5f);      // machines: the middle is the machine itself
 }
 
 static float urand(unsigned &s) { s = s * 1664525u + 1013904223u; return (float)((s >> 8) & 0xffffff) / 8388608.0f - 1.0f; }
@@ -52,6 +69,13 @@ void randomise(int t, unsigned seed, Params &p)
    auto U = [&](float a, float b) { return a + (b - a) * (urand(s) * 0.5f + 0.5f); };
    defaults(t, p);
    p.seed = seed;
+   if(p.style == ST_SYN && t < T_808) p.model = (int)U(0.0f, 3.999f);
+   if(p.style != ST_SYN || t >= T_RIM)                      // stay close to the machine
+   {
+      for(int i = 0; i < 5; i++) p.k[i] = U(0.28f, 0.72f);
+      if(t == T_HAT) p.k[2] = U(0.3f, 0.55f);
+      return;
+   }
    switch(t)
    {
       case T_KICK:   p.k[0] = U(0.15f, 0.6f); p.k[1] = U(0.3f, 0.9f); p.k[2] = U(0.25f, 0.8f); p.k[3] = U(0.0f, 0.6f); p.k[4] = U(0.1f, 0.7f); p.k[5] = U(0.0f, 0.5f); break;
@@ -75,11 +99,39 @@ namespace
    inline double expEnv(double t, double tau) { return exp(-t / std::max(1e-4, tau)); }
 }
 
+// drive, a short attack ramp, a fade at the very end, and the level
+static void finish(double d, std::vector<float> &out)
+{
+   const int N = (int)out.size(); const double sr = RATE;
+   double drive = 1.0 + 8.0 * d * d;
+   float peak = 1e-6f;
+   for(int n = 0; n < N; n++) { out[n] = (float)tanh(drive * out[n]); peak = std::max(peak, fabsf(out[n])); }
+   int a = std::min(N / 4, (int)(sr * 0.0008));
+   for(int n = 0; n < a; n++) out[n] *= (float)n / std::max(1, a);
+   int f = std::min(N / 3, (int)(sr * 0.02));
+   for(int n = 0; n < f; n++) out[N - 1 - n] *= (float)n / std::max(1, f);
+   for(int n = 0; n < N; n++) out[n] = out[n] / peak * 0.95f;
+}
+
 void render(const Params &p, std::vector<float> &out)
 {
    unsigned seed = p.seed * 747796405u + 2891336453u;
    const double sr = RATE;
    const float *k = p.k;
+   if(p.style != ST_SYN || p.type >= T_RIM)                 // the new voices borrow the 808's when the style is SYN
+   {
+      Params q = p; if(q.style == ST_SYN) q.style = ST_808;
+      renderMachine(q, out);
+      finish(k[5], out);
+      lowResolution(q.style, out);
+      return;
+   }
+   if(p.model > 0 && p.type < T_808)
+   {
+      renderVoice(p, out);
+      finish(k[5], out);
+      return;
+   }
    double len = 0.5;
    switch(p.type)
    {
@@ -164,15 +216,7 @@ void render(const Params &p, std::vector<float> &out)
          out[n] = (float)v;
       }
    }
-   // drive, a short attack ramp, a fade at the very end, and the level
-   double drive = 1.0 + 8.0 * k[5] * k[5];
-   float peak = 1e-6f;
-   for(int n = 0; n < N; n++) { out[n] = (float)tanh(drive * out[n]); peak = std::max(peak, fabsf(out[n])); }
-   int a = std::min(N / 4, (int)(sr * 0.0008));
-   for(int n = 0; n < a; n++) out[n] *= (float)n / std::max(1, a);
-   int f = std::min(N / 3, (int)(sr * 0.02));
-   for(int n = 0; n < f; n++) out[N - 1 - n] *= (float)n / std::max(1, f);
-   for(int n = 0; n < N; n++) out[n] = out[n] / peak * 0.95f;
+   finish(k[5], out);
 }
 
 void toWords(const std::vector<float> &d, std::vector<uint16_t> &w)
@@ -184,6 +228,33 @@ void toWords(const std::vector<float> &d, std::vector<uint16_t> &w)
       if(v < 0) v = 0; if(v > 4095) v = 4095;
       w[i] = (uint16_t)v;
    }
+}
+
+// the sixteen pads of a kit. SYN is the original synth kit; the machines share one layout.
+void kitPad(int style, int pad, unsigned roll, Params &p)
+{
+   static const int syn[16] = { T_KICK, T_KICK, T_SNARE, T_SNARE, T_CLAP, T_PERC, T_HAT, T_HAT,
+                                T_HAT, T_TOM, T_TOM, T_SYNTOM, T_SYNTOM, T_PERC, T_PERC, T_SYNTOM };
+   static const int mac[16] = { T_KICK, T_KICK, T_SNARE, T_SNARE, T_RIM, T_CLAP, T_HAT, T_HAT,
+                                T_HAT, T_TOM, T_TOM, T_TOM, T_CYMBAL, T_COWBELL, T_CONGA, T_SHAKER };
+   p = Params(); p.style = style;
+   const int t = style == ST_SYN ? syn[pad] : mac[pad];
+   randomise(t, roll * 31 + (unsigned)pad * 977u, p);
+   if(style == ST_SYN)
+   {
+      int twin = 0; for(int i = 0; i < pad; i++) if(syn[i] == t) twin++;       // drums of one type get different voices,
+      p.model = (int)((roll / 7 + t + twin) % NUM_MODELS);                      // and each new kit moves them all on
+      if(pad == 6) p.k[2] = 0.08f;                              // closed hat: short
+      if(pad == 8) p.k[2] = 0.75f;                              // open hat: long
+      if(pad == 9 || pad == 10) p.k[0] = 0.25f + 0.3f * (pad - 9);
+      return;
+   }
+   if(pad == 1) { p.k[0] -= 0.18f; p.k[2] += 0.22f; }           // a second kick: lower and longer
+   if(pad == 3) { p.k[0] += 0.22f; p.k[4] += 0.12f; }           // a second snare: higher and brighter
+   if(pad == 6) p.k[2] = 0.45f;                                 // closed, pedal and open hat
+   if(pad == 7) p.k[2] = 0.62f;
+   if(pad == 8) p.k[2] = 0.85f;
+   if(pad >= 9 && pad <= 11) p.k[0] = 0.18f + 0.32f * (pad - 9);  // low, middle and high tom
 }
 
 }

@@ -24,6 +24,7 @@ run() { # name, arguments for the test, then: sources and libraries
 }
 run test_wavedesign "" tests/test_wavedesign.cpp src/wavedesign.cpp
 run test_pitch      "" tests/test_pitch.cpp src/wavedesign.cpp
+run test_drumstyles "" tests/test_drumstyles.cpp src/drumsynth.cpp src/drummachines.cpp src/drumvoices.cpp
 run test_wave       "fuzz $O/wav/mono8.wav $O/wav/mono16.wav $O/wav/stereo24.wav" $WX tests/test_wave.cpp src/wave.cpp src/audiofile.cpp src/logger.cpp $BASE
 run fuzz_audio      "$O/wav/mono16.wav $O/wav/stereo24.wav" $WX tests/fuzz_audio.cpp src/audiofile.cpp $BASE
 # disk readers: give DISKS="a.hfe b.hfe" to fuzz them with your own images

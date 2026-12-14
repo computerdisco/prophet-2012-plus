@@ -54,17 +54,25 @@ private:
    const std::vector<float> *m_d;
 };
 
-DrumSynthDlg::DrumSynthDlg(wxWindow *parent, Audio *audio, int pad) :
+DrumSynthDlg::DrumSynthDlg(wxWindow *parent, Audio *audio, int pad, const DS::Params *start) :
    wxDialog(parent, wxID_ANY, wxString::Format(wxT("Synthesise a drum hit  -  pad %d"), pad + 1), wxDefaultPosition, wxDefaultSize, wxDEFAULT_DIALOG_STYLE),
    m_audio(audio), m_pad(pad), m_accepted(false), m_building(true), m_roll(1)
 {
    SetBackgroundColour(Theme::PANEL);
    wxBoxSizer *v = new wxBoxSizer(wxVERTICAL);
-   wxBoxSizer *row = new wxBoxSizer(wxHORIZONTAL);
+   wxBoxSizer *styles = new wxBoxSizer(wxHORIZONTAL);
+   for(int s = 0; s < DS::ST_COUNT; s++)
+   {
+      m_style[s] = new ThemedToggleButton(this, wxID_ANY, wxString::FromUTF8(DS::styleName(s)), wxDefaultPosition, wxSize(98, 30));
+      styles->Add(m_style[s], 0, wxRIGHT, 8);
+      m_style[s]->Bind(wxEVT_TOGGLEBUTTON, [this, s](wxCommandEvent &) { m_p.style = s; setType(m_p.type, false); });
+   }
+   v->Add(styles, 0, wxLEFT | wxRIGHT | wxTOP, 14);
+   wxGridSizer *row = new wxGridSizer(0, 7, 8, 8);
    for(int t = 0; t < DS::T_COUNT; t++)
    {
       m_type[t] = new ThemedToggleButton(this, wxID_ANY, wxString::FromUTF8(DS::typeName(t)), wxDefaultPosition, wxSize(98, 34));
-      row->Add(m_type[t], 0, wxRIGHT, 8);
+      row->Add(m_type[t], 0);
       m_type[t]->Bind(wxEVT_TOGGLEBUTTON, [this, t](wxCommandEvent &) { setType(t, false); });
    }
    v->Add(row, 0, wxALL, 14);
@@ -92,7 +100,10 @@ DrumSynthDlg::DrumSynthDlg(wxWindow *parent, Audio *audio, int pad) :
    rnd->SetToolTip(wxT("A new random hit of this kind. Press again for another."));
    ThemedButton *send = new ThemedButton(this, wxID_ANY, wxString::Format(wxT("SEND TO PAD %d"), pad + 1), wxDefaultPosition, wxSize(190, 38));
    ThemedButton *close = new ThemedButton(this, wxID_ANY, wxT("CLOSE"), wxDefaultPosition, wxSize(110, 38));
-   b->Add(hear, 0, wxRIGHT, 10); b->Add(rnd, 0, wxRIGHT, 10); b->AddStretchSpacer(1); b->Add(send, 0, wxRIGHT, 10); b->Add(close);
+   m_voice = new ThemedButton(this, wxID_ANY, wxT("VOICE 1 OF 4"), wxDefaultPosition, wxSize(150, 38));
+   m_voice->SetToolTip(wxT("Steps through four differently built voices of this drum (SYN style)."));
+   m_voice->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { if(m_p.style == DS::ST_SYN && m_p.type < DS::T_808) { m_p.model = (m_p.model + 1) % DS::NUM_MODELS; show(); } });
+   b->Add(hear, 0, wxRIGHT, 10); b->Add(m_voice, 0, wxRIGHT, 10); b->Add(rnd, 0, wxRIGHT, 10); b->AddStretchSpacer(1); b->Add(send, 0, wxRIGHT, 10); b->Add(close);
    v->Add(b, 0, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, 14);
    hear->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { play(); });
    rnd->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { setType(m_p.type, true); });
@@ -103,7 +114,8 @@ DrumSynthDlg::DrumSynthDlg(wxWindow *parent, Audio *audio, int pad) :
    Theme::apply(this);
    CentreOnParent();
    m_building = false;
-   setType(DS::T_KICK, false);
+   if(start) { m_p = *start; show(); }
+   else setType(DS::T_KICK, false);
 }
 
 void DrumSynthDlg::refreshLabels(void)
@@ -113,23 +125,35 @@ void DrumSynthDlg::refreshLabels(void)
 
 void DrumSynthDlg::setType(int type, bool randomise)
 {
+   if(randomise) DS::randomise(type, ++m_roll + (unsigned)wxGetLocalTimeMillis().GetLo(), m_p); else { const int keep = type == m_p.type ? m_p.model : 0; DS::defaults(type, m_p); m_p.model = keep; }
+   m_p.type = type;
+   show();
+}
+
+// puts m_p on the controls, then draws and plays it
+void DrumSynthDlg::show(void)
+{
    m_building = true;
-   for(int t = 0; t < DS::T_COUNT; t++) m_type[t]->SetValue(t == type);
-   if(randomise) DS::randomise(type, ++m_roll + (unsigned)wxGetLocalTimeMillis().GetLo(), m_p); else DS::defaults(type, m_p);
+   for(int t = 0; t < DS::T_COUNT; t++) m_type[t]->SetValue(t == m_p.type);
+   for(int s = 0; s < DS::ST_COUNT; s++) m_style[s]->SetValue(s == m_p.style);
    for(int i = 0; i < DS::NUM_MACROS; i++) m_macro[i]->SetValue((int)(m_p.k[i] * 100 + 0.5f));
    refreshLabels();
+   const bool voices = m_p.style == DS::ST_SYN && m_p.type < DS::T_808;
+   m_voice->Enable(voices);
+   m_voice->SetLabel(voices ? wxString::Format(wxT("VOICE %d OF %d"), m_p.model + 1, DS::NUM_MODELS) : wxString(wxT("ONE VOICE")));
    m_building = false;
    rerender(true);
 }
 
-void DrumSynthDlg::collect(void) { for(int i = 0; i < DS::NUM_MACROS; i++) m_p.k[i] = m_macro[i]->GetValue() / 100.0f; }
+void DrumSynthDlg::collect(void) { for(int i = 0; i < DS::NUM_MACROS; i++)
+   if(m_macro[i]->GetValue() != (int)(m_p.k[i] * 100 + 0.5f)) m_p.k[i] = m_macro[i]->GetValue() / 100.0f; }   // untouched sliders keep their exact value
 
 void DrumSynthDlg::rerender(bool audition)
 {
    collect();
    DS::render(m_p, m_data);
    DS::toWords(m_data, m_words);
-   m_name = wxString::Format(wxT("SYN %s %03u"), wxString::FromUTF8(DS::typeName(m_p.type)), m_p.seed % 1000);
+   m_name = wxString::Format(wxT("%s %s %03u"), wxString::FromUTF8(DS::styleName(m_p.style)), wxString::FromUTF8(DS::typeName(m_p.type)), m_p.seed % 1000);
    m_info->SetLabel(wxString::Format(wxT("%s: %.2f s, %d words at 44.1 kHz. The Drums tab picks the Prophet rate and trims the tail to fit memory when you build the kit."), wxString::FromUTF8(DS::typeName(m_p.type)), (double)m_data.size() / DS::RATE, (int)m_data.size()));
    m_info->Wrap(720);
    m_scope->Refresh();
