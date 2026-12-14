@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prophet 2012 Plus - Operation Manual</title>
+<style>
+  :root { --ink:#1d1f24; --muted:#5b6070; --rule:#d9dce3; --teal:#1f8f8a; --magenta:#b82a68; --blue:#2f6ac2; --gold:#c07a14; --red:#c4221e; --panel:#f4f5f8; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); line-height: 1.55; font-size: 11.2pt; max-width: 178mm; margin: 0 auto; padding: 0 2mm; }
+  h1 { font-size: 30pt; margin: 0 0 4mm; letter-spacing: -0.5px; }
+  h2 { font-size: 19pt; margin: 12mm 0 3mm; padding-top: 4mm; border-top: 2px solid var(--ink); page-break-after: avoid; }
+  h3 { font-size: 13.5pt; margin: 7mm 0 2mm; page-break-after: avoid; }
+  h4 { font-size: 11.5pt; margin: 5mm 0 1mm; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; page-break-after: avoid; }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 0 0 3mm 5mm; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  code, kbd { font-family: "SF Mono", Menlo, monospace; font-size: 9.6pt; background: var(--panel); border: 1px solid var(--rule); border-radius: 3px; padding: 0 3px; }
+  kbd { border-bottom-width: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 5mm; font-size: 10.2pt; page-break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 1.6mm 2.4mm; border-bottom: 1px solid var(--rule); }
+  th { background: var(--panel); font-weight: 600; }
+  .cover { text-align: center; padding: 40mm 0 30mm; page-break-after: always; }
+  .cover .sub { font-size: 14pt; color: var(--muted); margin-bottom: 14mm; }
+  .cover .ver { font-size: 10.5pt; color: var(--muted); }
+  .toc { page-break-after: always; }
+  .toc ol { list-style: none; margin-left: 0; padding-left: 0; columns: 2; column-gap: 10mm; }
+  .toc li { margin-bottom: 2mm; }
+  .tip, .note, .warn { border-left: 4px solid var(--teal); background: #eef8f7; padding: 2.5mm 4mm; margin: 3mm 0 4mm; border-radius: 0 4px 4px 0; page-break-inside: avoid; }
+  .note { border-color: var(--blue); background: #eef3fb; }
+  .warn { border-color: var(--magenta); background: #fbeef3; }
+  .tab-samples { color: var(--teal); } .tab-maps { color: var(--magenta); } .tab-presets { color: var(--blue); } .tab-drums { color: var(--gold); } .tab-440 { color: var(--red); }
+  .flow { display: flex; gap: 2mm; margin: 3mm 0 6mm; }
+  .flow div { flex: 1; text-align: center; padding: 3mm 1mm; border: 2px solid var(--ink); border-radius: 4px; font-weight: 600; font-size: 10pt; }
+  .flow .a { border-color: var(--teal); } .flow .b { border-color: var(--blue); } .flow .c { border-color: var(--magenta); } .flow .d { border-color: var(--gold); }
+  .small { font-size: 9.5pt; color: var(--muted); }
+  
+  
+
+  @media print { body { max-width: none; } }
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; @bottom-center { content: counter(page); font: 9pt -apple-system, Helvetica, Arial, sans-serif; color: #5b6070; } @bottom-left { content: "Prophet 2012 Plus  ·  Operation Manual"; font: 8.5pt -apple-system, Helvetica, Arial, sans-serif; color: #8a8f9c; } }
+  @page :first { @bottom-center { content: none; } @bottom-left { content: none; } }
+  h2 { page-break-before: always; border-top: none; padding-top: 0; margin-top: 0; font-size: 21pt; }
+  h2:first-of-type { page-break-before: auto; }
+  body { counter-reset: fig; }
+  figure { margin: 4mm 0 6mm; page-break-inside: avoid; }
+  figure img { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; }
+  figcaption { counter-increment: fig; font-size: 9pt; color: var(--muted); margin-top: 1.5mm; }
+  figcaption::before { content: "Figure " counter(fig) ".  "; font-weight: 600; color: var(--ink); }
+  .cover { padding: 52mm 0 30mm; }
+  .cover h1 { font-size: 38pt; }
+  .cover .kind { font-size: 17pt; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 10mm; font-weight: 600; }
+  .steps { counter-reset: st; list-style: none; margin-left: 0; padding-left: 0; }
+  .steps li { counter-increment: st; position: relative; padding-left: 11mm; margin-bottom: 3.2mm; }
+  .steps li::before { content: counter(st); position: absolute; left: 0; top: 0; width: 7mm; height: 7mm; border-radius: 50%; background: var(--ink); color: #fff; text-align: center; line-height: 7mm; font-weight: 600; font-size: 9.5pt; }
+  .check li { list-style: none; margin-left: -5mm; } .check li::before { content: "☐  "; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="kind">Operation manual</div>
+  <h1>Prophet 2012 Plus</h1>
+  <div class="sub">Editor and librarian for the Sequential Prophet 2000 and 2002<br>with Studio 440 tools</div>
+  <div class="ver">Version 2.0 (V2) &nbsp;·&nbsp; December 2026<br>For macOS on Apple silicon</div>
+</div>
+<div class="toc">
+  <h2 style="page-break-before:auto">Contents</h2>
+  <ol>
+<li>1 &nbsp; Before you begin</li>
+<li>2 &nbsp; Quick start</li>
+<li>3 &nbsp; Installing and connecting</li>
+<li>4 &nbsp; The window and the workflow</li>
+<li>5 &nbsp; Samples</li>
+<li>6 &nbsp; Importing sounds</li>
+<li>7 &nbsp; Sounds</li>
+<li>8 &nbsp; Maps</li>
+<li>9 &nbsp; Presets</li>
+<li>10 &nbsp; The Wave Designer (Waveform Gen)</li>
+<li>11 &nbsp; Generative Presets</li>
+<li>12 &nbsp; The Drums tab</li>
+<li>13 &nbsp; Sending to and receiving from the Prophet</li>
+<li>14 &nbsp; Files, disks, backups and undo</li>
+<li>15 &nbsp; Memory: 256KW and the 512KW expansion</li>
+<li>16 &nbsp; Comfort and accessibility</li>
+<li>17 &nbsp; The Studio 440</li>
+<li>18 &nbsp; The Studio 440 Sequencer</li>
+<li>19 &nbsp; Keyboard shortcuts</li>
+<li>20 &nbsp; Troubleshooting</li>
+<li>21 &nbsp; Transfer problems: step by step</li>
+<li>22 &nbsp; Specifications and limits</li>
+<li>23 &nbsp; Credits and notes</li>
+  </ol>
+</div>
+<h2>1 &nbsp; Before you begin</h2>
+<p>The <b>Prophet 2012 Plus</b> operation manual explains how to run the program from start to finish: connecting your sampler, bringing sounds in, shaping, arranging and sending them, and keeping your work safe. Read <b>Chapter 2, Quick start</b> first; use the later chapters as a reference for each tab.</p>
+<h3>What you need</h3>
+<ul>
+  <li>A Mac with Apple silicon, running macOS 11 or later.</li>
+  <li>A Sequential Prophet 2000 or 2002 sampler, and a MIDI interface with two MIDI cables (the Prophet's MIDI In and MIDI Out).</li>
+  <li>Optional: a Gotek floppy emulator and a Sequential Studio 440 for the Studio 440 tab.</li>
+</ul>
+<h3>Safe use</h3>
+<ul>
+  <li><b>Send to Prophet clears the sampler's sample memory first.</b> The program asks before it starts and saves a backup copy of everything automatically.</li>
+  <li><b>Do not quit or force-quit the program during a transfer.</b> If you quit while the Studio 440 is mid-transfer, the program asks and tells the 440 to cancel so it is not left waiting.</li>
+  <li>Save your project (<b>File ▸ Save</b>) before a send, and save a receive as soon as it finishes.</li>
+</ul>
+<h3>About the program</h3>
+<p><b>Prophet 2012 Plus</b> is an editor and librarian for the Sequential Prophet 2000 and 2002 samplers. You use it to bring sounds into the sampler, edit and loop them, shape them with the sampler's own analogue controls, lay them across the keyboard, and send everything to the hardware over MIDI. It also reads and writes the floppy disk images used by Gotek drives.</p>
+<p>It is a native Apple Silicon port and redesign of the community editor for these machines. The original program's engine and file formats are kept, so your existing <code>.p2k</code> files and disk images still work. What is new is the way it looks and the way it works: friendlier pages, a clearer workflow, help on every control, and several tools aimed at making the most of the Prophet's very small memory.</p>
+
+<div class="tip"><b>The idea in one line.</b> The Prophet has little memory and a slow MIDI connection, so this program does the thinking: it finds pitches, suggests the cheapest sample rate that still sounds right, shows what each sound costs, and fits everything in before you send it.</div>
+
+<h3>What you can do with it</h3>
+<ul>
+  <li>Import single sounds or whole multisamples (a keyboard, an instrument, a drum kit) by choosing files or <b>dragging them onto the window</b>.</li>
+  <li>Edit loops visually, with draggable flags, zero-crossing snapping, a loop finder and a seam preview.</li>
+  <li>Edit the Prophet's analogue settings (volume and filter envelopes, filter, velocity) and link several sounds so one edit changes them all.</li>
+  <li>Build keyboard maps and presets with pictures instead of tables.</li>
+  <li>Design new waveforms in the Wave Designer, including generative (random) ones.</li>
+  <li>Generate complete Bass, Pad, Lead and Ambient presets with one click.</li>
+  <li>Build drum kits on the <b>Drums</b> tab from files or from a built-in analogue-style drum synthesiser.</li>
+  <li>Change the audio itself: reverse, trim, normalise, gain, a six-band EQ, blend two samples into one, or record straight from your audio interface.</li>
+  <li>Hear a sample at each of the Prophet's three sample rates before you import it.</li>
+  <li>Send everything to the Prophet, or read it back, with a clear progress display. A backup is saved automatically before every send.</li>
+</ul>
+
+
+<h2>2 &nbsp; Quick start</h2>
+<p>This chapter takes you from a fresh install to a sound playing on your Prophet. Each step is covered in full in the chapter named beside it.</p>
+<ol class="steps">
+  <li><b>Install and choose your memory size.</b> Drag the program into Applications and open it. Tell it whether your Prophet has the standard 256KW of sample memory or the 512KW expansion. (Chapter 3.)</li>
+  <li><b>Connect and choose your devices.</b> MIDI cables from the Prophet's MIDI In and Out to your interface; then <b>Options ▸ Config</b> to pick the audio and MIDI devices and the Prophet's MIDI channel. (Chapter 3.)</li>
+  <li><b>Get a sound in.</b> On <b>Samples</b>, press <b>Import</b> (or drag a WAV file onto the window) and choose a file. The program suggests a sample rate and shows what the sound will cost in memory. (Chapters 5 and 6.)</li>
+  <li><b>Shape it.</b> On <b>Sounds</b>, use the <b>Loop Editor</b> to set a loop that does not click, and <b>Analogue Settings</b> for the envelopes and filter. (Chapter 7.)</li>
+  <li><b>Arrange it.</b> On <b>Maps</b>, add the sound to a map and drag its zone across the keyboard; on <b>Presets</b>, choose how the maps are played. Or build a whole kit on <b>Drums</b>. (Chapters 8, 9 and 12.)</li>
+  <li><b>Transfer it.</b> Save your work first (<b>File ▸ Save</b>), then use the <b>4 Transfer</b> step on the bar and choose <b>Transfer to Prophet</b>. A backup is made automatically. The transfer takes a few minutes; do not interrupt it. (Chapter 13.)</li>
+</ol>
+<div class="tip"><b>Before every transfer, check:</b>
+<ul class="check">
+  <li>The Prophet is on and its MIDI In and Out are connected to the interface you chose.</li>
+  <li>The MIDI channel in <b>Options ▸ Config</b> is the one the Prophet is set to.</li>
+  <li>The memory badge on Samples matches your Prophet (256KW or 512KW) and the bars show that everything fits.</li>
+  <li>Your project is saved.</li>
+</ul></div>
+<p>To read sounds back from the Prophet instead, use <b>Transfer to PC</b>, then save the result as soon as it finishes.</p>
+<h2>3 &nbsp; Installing and connecting</h2>
+
+<h3>Installing</h3>
+<ol>
+  <li>Open <code>Prophet2012Plus-2.0.dmg</code>.</li>
+  <li>Drag <b>Prophet 2012 Plus</b> into your <code>Applications</code> folder (or any folder you like).</li>
+  <li>Open it. If macOS says the app is from an unidentified developer, open <b>System Settings ▸ Privacy &amp; Security</b> and choose <b>Open Anyway</b> once. (The app is signed for your own use, not notarised.)</li>
+</ol>
+
+<h3>First launch: which memory does your Prophet have?</h3>
+<p>The first time it opens, the program asks whether your sampler is a standard Prophet 2000 (256K words of sample memory in two banks of 128K) or has the <b>512KW memory expansion</b> (two banks of 256K). Choose carefully: every memory bar, warning and fit calculation depends on it. You can change it later by clicking the memory badge on the Samples page, or in <b>Options ▸ 512KW Memory Expansion Fitted</b>.</p>
+
+<h3>Connecting the Prophet</h3>
+<ol>
+  <li>Connect the Prophet's MIDI In and Out to your audio/MIDI interface.</li>
+  <li>Choose <b>Options ▸ Config</b>. Pick your <b>Audio Device</b> (for auditioning sounds), your <b>MIDI Input Device</b> and <b>MIDI Output Device</b>, and the <b>MIDI Channel</b> the Prophet listens on (channel 1 by default).</li>
+  <li>Close the window with <b>Done</b>. Your choices are remembered.</li>
+</ol>
+<div class="note">The old serial "burst" interface settings only apply to Windows hardware and are hidden on the Mac.</div>
+
+
+<h2>4 &nbsp; The window and the workflow</h2>
+
+<p>The five tabs at the top follow the order you actually work in on the sampler:</p>
+<div class="flow"><div class="a">Samples<br><span class="small">bring in sounds</span></div><div class="b">Sounds<br><span class="small">loop &amp; shape</span></div><div class="c">Maps<br><span class="small">lay across keys</span></div><div class="b">Presets<br><span class="small">play them</span></div><div class="d">Drums<br><span class="small">drum kits</span></div></div>
+<p>Switch tabs with the mouse or with <kbd>⌘1</kbd> to <kbd>⌘5</kbd> (the <b>Go</b> menu). Each tab has its own colour: teal (Samples, Sounds), magenta (Maps), blue (Presets), gold (Drums).</p>
+
+<h3>The workflow bar</h3>
+<p>A bar of four steps runs along the top of the window, above the tabs: <b>1 Get sounds</b> (Samples), <b>2 Shape</b> (Sounds), <b>3 Arrange</b> (Maps, Presets, Drums) and <b>4 Transfer</b>. The step you are on is lit; click a step to go to its first tab. <b>Transfer</b> opens a small menu: <b>Transfer to Prophet</b> or <b>Transfer to PC</b>, so nothing is sent until you choose. The <b>Studio 440</b> tab sits apart at the right behind a dashed line, in a quieter style, because it is an extra for people who own that machine. If you do not, turn it off under <b>View ▸ Show Studio 440 Tab</b>; the shortcuts <kbd>⌘6</kbd> and <kbd>⌘7</kbd> bring it back.</p>
+<figure><img src="img/bar.jpg" alt=""><figcaption>The workflow bar above the tabs: 1 Get sounds, 2 Shape, 3 Arrange, 4 Transfer. The current step is lit; the Studio 440 sits apart at the right.</figcaption></figure>
+
+<h3>Two ways to see most pages</h3>
+<ul>
+  <li><b>Classic layout</b> (button at the top right of a page) switches between the new card layout and the original editor layout for that page, if you prefer the old one. In classic layout, <b>‹ Back</b> at the top left returns you to the new one.</li>
+  <li><b>One column / Side by side</b> lays the cards out top to bottom in a single column or in columns across the window. The choice is remembered.</li>
+</ul>
+<p>Cards can be folded with the small triangle in their header. Pages scale with the window; <b>View</b> offers zoom and a fit-to-window mode.</p>
+
+<h3>Help is built in</h3>
+<ul>
+  <li>Hover over any label or control for a short explanation.</li>
+  <li><b>Help ▸ Workflow Guide</b> (<kbd>F1</kbd>) opens a guide for the page you are on.</li>
+  <li><b>Help ▸ Open the Prophet 2000 Manual</b> opens the original manual online; <b>Choose my copy of the manual</b> lets you point the program at your own PDF.</li>
+</ul>
+
+
+<h2>5 &nbsp; <span class="tab-samples">Samples</span></h2>
+
+<p>This is home base. It shows the Prophet's two sample banks: <b>Bank A</b> (samples 1–8) and <b>Bank B</b> (samples 9–16). Each bank has a memory bar (the coloured blocks are your samples, drawn to scale) and a list with each sample's name, size in KW, length in seconds and sample rate. The right-hand end of each bank bar shows how much of that bank is used and free.</p>
+<figure><img src="img/samples.jpg" alt=""><figcaption>The Samples tab with one sample imported: the memory bars for each bank, the sample list, and the buttons along the bottom.</figcaption></figure>
+
+<h3>The buttons along the bottom</h3>
+<table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td>Play</td><td>Plays the selected sample through your audio device.</td></tr>
+<tr><td>Delete</td><td>Removes the selected sample. <kbd>⌫</kbd> (Backspace) or <kbd>Delete</kbd> does the same, and <kbd>⌘Z</kbd> brings it back.</td></tr>
+<tr><td>Import</td><td>Opens a file chooser. Pick one file for the detailed Import window, or several for the multisample assistant (see chapter 6).</td></tr>
+<tr><td>Export</td><td>Saves the selected sample as a WAV file.</td></tr>
+<tr><td>Waveform Gen</td><td>Opens the Wave Designer for the selected slot (chapter 10).</td></tr>
+<tr><td>Send to Prophet</td><td>Sends everything to the sampler (chapter 13). Asks first.</td></tr>
+<tr><td>Clear Memory</td><td>Resets the editor to a blank state. The Prophet itself is not changed until you send.</td></tr>
+<tr><td>Export all</td><td>Saves every sample as a WAV file, into a folder you choose, named by slot and sample name (for example <code>01 KICK.wav</code>). This works for samples loaded from a disk image as well as ones read from the Prophet. If files with those names already exist, the program asks before replacing them. Each file keeps the sample's own rate, and any release loop is stored in the file.</td></tr>
+</table>
+<p>Buttons that cannot be used yet are greyed out; hover over one to see why.</p>
+
+<h3>The memory badge</h3>
+<p>Under the buttons a coloured badge shows which memory your sampler has: <b>MEMORY 256KW STANDARD</b> (amber) or <b>MEMORY 512KW EXPANDED</b> (teal). <b>Click it</b> to change the setting.</p>
+
+<h3>Quick actions on the list</h3>
+<ul>
+  <li><b>Click</b> a sample to select it.</li>
+  <li><b>Double-click</b> a sample to open it in the Loop Editor. Double-click an <i>empty</i> slot to import into it.</li>
+  <li><b>Drag a sample onto another slot</b> (in the list or on the memory bar) to move it there. It takes its sound settings and loop points with it; if the other slot holds a sample the two are <b>swapped</b>. The list shows MOVE or SWAP on the slot you are over. A move that would not fit in the other bank is refused. It is one undo step. Maps and presets refer to slot <i>numbers</i>, so a map that played sound 3 will now play whatever is in slot 3.</li>
+  <li><kbd>Return</kbd> renames the selected sample.</li>
+  <li><kbd>⌫</kbd> deletes it (with undo).</li>
+  <li><b>Drag WAV files</b> onto the window to import them.</li>
+</ul>
+
+
+<h2>6 &nbsp; Importing sounds</h2>
+
+<h3>One file: the Import window</h3>
+<p>Choose a single WAV file (or SoundFont) and the Import window opens with it loaded. You see the waveform and the settings:</p>
+<ul>
+  <li><b>Sample rate</b>: the Prophet plays at 15.625, 31.25 or 41.667 kHz. Lower rates use less memory.</li>
+  <li><b>Start / End point</b>: trim the sample. The spin boxes snap to zero crossings so you do not get clicks.</li>
+  <li><b>Channel</b>: both (merged), left or right, for stereo files.</li>
+  <li><b>Root key</b>: found automatically from the pitch of the sound (shown as, for example, <i>A2 (auto)</i>).</li>
+</ul>
+<p>Below the settings the program tells you what the import will cost: <i>"This sample takes 30.5 KW at 15.625 kHz. Bank A will have 97.5 KW free after it."</i> It lists the size at each of the three rates and <b>suggests the lowest rate that keeps the top end</b> of the sound by looking at how much high-frequency content it has. If the sample does not fit, the line turns red.</p>
+<p>The waveform has the same tools as the Loop Editor: zoom (+ / −), <b>ZERO X</b>, <b>FIND LOOP</b> and <b>SEAM</b>.</p>
+
+<h3>Several files: the multisample assistant</h3>
+<p>Pick several WAV files (or drop them on the window) and the <b>Import multisample</b> window opens. For a keyboard instrument it does the following automatically:</p>
+<ul>
+  <li>Finds the <b>pitch</b> of each file and lists the files from low to high.</li>
+  <li>Puts them in <b>free slots</b>, starting in the bank of the slot you had selected.</li>
+  <li>Suggests the cheapest <b>sample rate</b> for each file.</li>
+  <li>Shows both <b>bank bars</b> filling up, with the size of each file.</li>
+</ul>
+<p>You can change any file's slot, pitch or rate from its pop-up menus. Slots marked with an asterisk <b>*</b> already hold a sample, which will be replaced. Two options sit below the list:</p>
+<ul>
+  <li><b>Make every sample the same loudness</b>: each is normalised.</li>
+  <li><b>Build the keyboard map from the pitches</b>: sets Map 1 (and Map 9 for bank B) so each sample plays on its zone, each zone ending halfway to the next root.</li>
+</ul>
+<p><b>Fit to memory</b> lowers the sample rate of the biggest samples until everything fits. <b>Import all</b> does the work and takes you to the first new sample, ready to edit.</p>
+
+<div class="tip">The importers understand <b>WAV</b> (8, 16, 24 and 32-bit PCM, 32/64-bit float) and <b>AIFF</b> (<code>.aif</code>, <code>.aiff</code>, <code>.aifc</code>: 8 to 32-bit, plus float and little-endian "sowt"), mono or stereo (or more channels, mixed to mono). Single files can also be <b>SoundFont</b> (<code>.sf2</code>). MP3, AAC, FLAC and other compressed formats must be converted first. If a file is refused, the message says why.</div>
+
+<h3>Prophet preview</h3>
+<p>The bottom of the single-file Import window has a <b>Prophet preview</b> row: <b>Original</b>, <b>15.6 kHz</b>, <b>31.25 kHz</b> and <b>41.7 kHz</b>. Each button plays the part between Start and End, either as it came or turned into 12-bit audio at that Prophet rate. Listen to the three in turn and choose the cheapest rate that still sounds right before you press Import.</p>
+
+
+<h2>7 &nbsp; Sounds</h2>
+
+<p>The <b>Sounds</b> page edits one sound at a time. The row of keys across the top, <b>1–16</b>, chooses which sound. Four sub-tabs sit under it: <b>Loop Editor</b>, <b>Sample Configuration</b>, <b>Analogue Settings</b> and <b>HEX</b>. A small piano at the bottom auditions the sound; the <b>Edit</b> menu beside it lets you set the root key or a key mapping by clicking keys.</p>
+
+<h3>Loop Editor</h3>
+<p>The top card is the <b>waveform</b>, drawn as a green laser trace on a dark glass. Three groups of flags mark the sample: <b>START / END</b> (red), <b>SUS START / SUS END</b> (amber, the sustain loop) and <b>REL START / REL END</b> (green, the release loop). <b>Drag a flag</b> to move it; the matching number boxes below follow.</p>
+<figure><img src="img/loop.jpg" alt=""><figcaption>The Loop Editor (here with no sound assigned): the waveform with its loop flags, the sample area, the sustain and release loops, and the edit tools.</figcaption></figure>
+<table>
+<tr><th>Tool</th><th>Use</th></tr>
+<tr><td>− / + / FIT</td><td>Zoom out, zoom in, show the whole sample. The mouse wheel or a trackpad pinch also zooms; drag the bar to scroll.</td></tr>
+<tr><td>ZERO X</td><td>When on, flags snap to the nearest rising zero crossing, so loops do not click. Ticks on the centre line show the crossings when you are zoomed in.</td></tr>
+<tr><td>FIND LOOP</td><td>Searches for a good loop of a length you accept and places the sustain loop for you. A note reports the quality.</td></tr>
+<tr><td>SEAM</td><td>Shows the join of the loop (the end running into the start) so you can judge it.</td></tr>
+</table>
+<p>The cards underneath hold the exact values:</p>
+<ul>
+  <li><b>Sample area</b>: start and end address, with arrow keys that nudge by one step or a large step; plus the sample size and rate. All of these numbers are shown as <b>lit dot-matrix</b>, like the display of a hardware sampler. <b>Click a number to type a new value</b> (press Return, or click elsewhere, and the dots come back); the small stepper keys beside it still work.</li>
+  <li><b>Sustain loop</b> and <b>Release loop</b>: an on/off box, start and end, and for the release loop <i>Back and forth</i> and <i>Reverse</i>.</li>
+  <li><b>Playback</b>: a Play button, the <i>Play mode</i> (whole sample, sustain loop, release loop), <i>Velocity start</i> and <i>Tune</i>.</li>
+</ul>
+
+<h3>Edit sample: change the audio itself</h3>
+<p>The <b>Edit sample</b> card sits under the Sustain loop card. Unlike the flags and loops, which only mark the sample, these buttons change the audio. Every one is a single undo step (<kbd>⌘Z</kbd>) and applies to the stereo partner too when stereo mode is on.</p>
+<table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td>Reverse</td><td>Plays the sample backwards. The start, end and loop points are mirrored so the loops stay where they should.</td></tr>
+<tr><td>Trim</td><td>Cuts the sample down to the Start and End flags and gives the memory back. With the flags at the ends it trims the silence at both ends instead. Loop points move with the cut.</td></tr>
+<tr><td>Normalise</td><td>Makes the loudest point as loud as the Prophet can hold, so the sample uses its full 12 bits.</td></tr>
+<tr><td>Gain...</td><td>Asks for a level change in dB (for example 3 or -6) and shows how far the peak is below full scale. Anything pushed past full scale is clipped.</td></tr>
+<tr><td>EQ...</td><td>A six-band equaliser: low cut, low shelf, two peaking bands (frequency, gain and Q), high shelf and high cut. A laser-green graph shows the response, and darkens everything above what the sample's rate can hold. <b>Hear with EQ</b> and <b>Hear original</b> let you compare, <b>Reset</b> flattens it, and <b>Apply</b> changes the sample. By default it turns the level down if the EQ would clip.</td></tr>
+<tr><td>Blend...</td><td>Combines this sample with another into one new sound. See below.</td></tr>
+<tr><td>Record...</td><td>Records from your audio interface into a slot. See below.</td></tr>
+</table>
+
+<h4>Blend two samples (Create ▸ Blend Two Samples, <kbd>⌘B</kbd>)</h4>
+<p>Choose the two samples and how to combine them: <b>Mix</b> layers them (the Balance slider turns one down as it moves toward the other), <b>Crossfade</b> fades the first into the second over the longer one's length, and <b>Join</b> plays the first and then the second with a few milliseconds of overlap. Pick the result's sample rate (the higher of the two is the default) and where it goes: an empty slot, or over one of the two. A new sound starts with the first sample's envelopes, filter and root key. The window shows the result's size and how much of that bank is free, and <b>Hear it</b> plays it before you commit.</p>
+
+<h4>Record a sample (Create ▸ Record a Sample, <kbd>⌘R</kbd>)</h4>
+<p>Pick your input device and channel (or channels 1 + 2 mixed), watch the level meter, press <b>Record</b> and then <b>Stop</b>. The take is shown as a waveform. Then choose whether to trim the silence and normalise, pick the Prophet's sample rate, the slot and a name, press <b>Hear it</b> to hear exactly what the Prophet will hold, and <b>Keep</b>. The first time, macOS asks to allow microphone access; allow it in System Settings ▸ Privacy &amp; Security ▸ Microphone if you missed the prompt.</p>
+
+<h3>Sample Configuration</h3>
+<p>The friendly page shows <b>Sample at a glance</b> (a plain-language summary), <b>Pitch &amp; playback</b> with the <b>Detect pitch</b> button and the root key, and <b>Where this sound plays</b>: eight small keyboards showing in which maps the sound is used and the volume it has in each. Use <b>Classic layout</b> for the original panel.</p>
+<figure><img src="img/config.jpg" alt=""><figcaption>Sample Configuration: the sample settings for the selected sound.</figcaption></figure>
+
+<h3>Analogue Settings</h3>
+<p>These are the Prophet's own sound-shaping controls, in the order of the signal path:</p>
+<figure><img src="img/analogue.jpg" alt=""><figcaption>Analogue Settings: the volume and filter envelopes and the filter.</figcaption></figure>
+<table>
+<tr><th>Card</th><th>Controls</th></tr>
+<tr><td>Volume envelope (VCA)</td><td>A graph and sliders for Attack, Decay, Sustain, Release and 2nd release. Values of 0 mean "instant" (attack) and the top value means "infinite" (decay, release).</td></tr>
+<tr><td>Filter envelope (VCF)</td><td>The same five sliders for the filter.</td></tr>
+<tr><td>Filter</td><td>Cutoff, Resonance, Envelope amount (positive opens, negative closes) and Keyboard tracking.</td></tr>
+<tr><td>Velocity response</td><td>Attack speed, Release speed, Volume and Brightness response to how hard you play.</td></tr>
+<tr><td>Link edits to</td><td>Chips for sounds 1–16 plus <b>All</b>, <b>None</b> and <b>Same bank</b>. A change you make on this page is also made on every linked sound. A line tells you how many sounds are linked.</td></tr>
+</table>
+<div class="tip">Linked editing is the quickest way to make all the sounds of a multisample match: link them all, then turn the cutoff down once.</div>
+
+<h3>HEX</h3>
+<p>A gothic page that shows the raw sample addresses of the sound (Begin, Start, End, Finish, the sustain and release loop addresses) in hexadecimal, with a ruler showing where each lies in the slot. Click a value to copy it. It is for people who want the numbers; you never need it for normal work. It is also, we admit, mostly for fun: the tab pulses red, the page burns, and candles drip wax.</p>
+
+
+<h2>8 &nbsp; <span class="tab-maps">Maps</span></h2>
+
+<p>A <b>map</b> spreads up to eight sounds over the keyboard. There are sixteen maps: <b>1–8</b> use sounds 1–8, <b>9–G</b> use sounds 9–16. Choose a map with the magenta keys at the top.</p>
+<figure><img src="img/maps.jpg" alt=""><figcaption>The Maps tab: the sixteen maps, the envelopes shared by a map, and the key map with its keyboard. Add a sound to the map, then drag its zone along the keyboard.</figcaption></figure>
+<p>The <b>Key map</b> card is pinned at the bottom of the page. Across the top are chips for the eight sounds; <b>click a sound's chip to add it to the map</b>, then:</p>
+<ul>
+  <li><b>Drag the right edge of a zone</b> to resize it. Zones always follow each other, and the sound's top key is its zone's end.</li>
+  <li><b>Drag the red triangle</b> to set the key where the sound plays at its original pitch.</li>
+  <li><b>Right-click a zone</b> (or select it and press <kbd>⌫</kbd>) to remove the sound from the map.</li>
+  <li>Double-click a zone to open that sound.</li>
+</ul>
+<p>The cards above the key map scale the sounds of the whole map together: <b>Volume envelope</b>, <b>Filter envelope</b>, <b>Filter</b> and <b>Velocity</b>. A value of 100% leaves each sound as set; below or above scales it. The two graphs at the top show the envelopes of every sound in the map, one coloured line per sound.</p>
+
+
+<h2>9 &nbsp; <span class="tab-presets">Presets</span></h2>
+
+<p>A <b>preset</b> is what you play. The Prophet has twelve. The program keeps a <b>name</b> for each (the hardware has none); type it in the Name box.</p>
+<figure><img src="img/presets.jpg" alt=""><figcaption>The Presets tab.</figcaption></figure>
+<ul>
+  <li><b>Sounds</b>: choose the <i>left map</i> and the <i>right map</i> (maps 1–8 come out of the left output, 9–G out of the right).</li>
+  <li><b>Keyboard</b>: nine modes drawn as little keyboards: <i>Merge</i>, <i>Split</i> (with a split point you click on a small keyboard), <i>Right only</i>, <i>Left only</i>, <i>Layer</i>, <i>Positional crossfade</i>, <i>Velocity switch</i>, <i>Velocity crossfade</i> and <i>Mod wheel crossfade</i>. A sentence explains the chosen one. Transpose and pitch wheel range are below.</li>
+  <li><b>Voices</b>: stacking (several voices per key with delay and detune) and dynamic voice allocation.</li>
+  <li><b>Modulation</b>: the LFO and what it moves.</li>
+  <li><b>MIDI</b>: the MIDI mode, channels and options.</li>
+  <li><b>Arpeggiator</b>.</li>
+</ul>
+<p><b>Copy</b> and <b>Paste</b> duplicate a preset; <b>MIDI to all</b> copies this preset's MIDI settings to every preset; <b>Generate…</b> opens the generative presets (chapter 11).</p>
+
+
+<h2>10 &nbsp; The Wave Designer (Waveform Gen)</h2>
+
+<p>Press <b>Waveform Gen</b> on the Samples page to design a sound from scratch and send it to the selected slot. Pick an <b>engine</b>:</p>
+<table>
+<tr><th>Engine</th><th>Character</th></tr>
+<tr><td>Prophet 5</td><td>Saw, pulse, triangle or saw + pulse oscillators, with sync, detune and a second oscillator.</td></tr>
+<tr><td>SH-101</td><td>Saw or square with pulse width modulation, a sub oscillator and noise.</td></tr>
+<tr><td>FM</td><td>Two- and three-operator FM with feedback and sweep.</td></tr>
+<tr><td>Wavetable</td><td>Digital, vocal, glass, organ and pulse-morph tables; <i>Scan</i> moves through the table during the loop, so the sound <b>evolves</b>.</td></tr>
+<tr><td>Spectral</td><td>You draw the harmonics yourself (click or drag on the harmonic bars) or start from presets; <i>Shimmer</i> makes the harmonics breathe over the loop.</td></tr>
+</table>
+<p>Six sliders (the labels change with the engine) shape the sound. <b>Note</b>, <b>Sample rate</b> and <b>Loop length</b> are chosen on the right, and you can choose a seamless <b>Loop</b> or a <b>One-shot</b> with a decay. Loops are built from exact whole cycles, so they join without a click. The scope shows two cycles of the waveform, with the harmonics below.</p>
+<h4>Buttons</h4>
+<ul>
+  <li><b>Audition</b>: play it. It restarts as you change settings.</li>
+  <li><b>Randomise</b>: a musical random setting of the current engine. Press again for another.</li>
+  <li><b>Dice: any engine</b>: a random engine, variant and settings together.</li>
+  <li><b>Automap keyboard…</b>: renders one sample per key zone at the zone's pitch, and builds Map 1 so the whole keyboard is covered; with the <i>Stereo</i> option it makes a left/right pair per zone and sets Preset 1 to play them.</li>
+  <li><b>Send to sample N</b>: writes the sound into the slot.</li>
+</ul>
+
+
+<h2>11 &nbsp; Generative Presets</h2>
+
+<p><b>Create ▸ Generative Presets…</b> (<kbd>⌘G</kbd>, or <b>Generate…</b> on the Presets page) designs a complete instrument for you. Choose a kind:</p>
+<table>
+<tr><th>Kind</th><th>What you get</th></tr>
+<tr><td>Bass</td><td>Saw and sub with a filter that snaps open and closes. Two samples (low and mid bass).</td></tr>
+<tr><td>Pad</td><td>A slow wavetable pad whose tone drifts across a loop of a second or more; slow attack and release.</td></tr>
+<tr><td>Lead</td><td>Detuned saws with a bright, snappy filter.</td></tr>
+<tr><td>Ambient</td><td>A spectral wash whose harmonics breathe over a long loop; very slow in and out.</td></tr>
+</table>
+<p>The <b>How much it evolves</b> slider controls how far a pad or ambient sound moves. <b>Generate another</b> designs a new variation (every press is different, and each gets a name such as <i>Moon Bloom</i> or <i>Deep Ground</i>). <b>Hear it</b> plays the first sample. <b>Keep</b> writes it: the samples go into free slots of a bank that has room, a keyboard map is built on the first unused map, the volume and filter envelopes, cutoff, resonance, key tracking and velocity response are set, and the chosen <b>preset</b> is set to play it and named.</p>
+<p>The program checks free memory first and shrinks the loops to fit.</p>
+
+
+<h2>12 &nbsp; <span class="tab-drums">The Drums tab</span></h2>
+
+<p>The Drums tab builds a <b>single-hit drum kit</b> across the sixteen samples. You see a grid of sixteen pads, numbered 1–16, each with its key (starting at <b>C1</b>), a small waveform and its file name.</p>
+<figure><img src="img/drums.jpg" alt=""><figcaption>The Drums tab with a synthesised kit: sixteen pads with their waveforms, the two bank memory bars and the kit settings.</figcaption></figure>
+
+<h3>Filling the pads</h3>
+<ul>
+  <li><b>Choose folder…</b>: point the program at a folder. It takes up to sixteen hits, one of each kind first, and orders them: kick, snare, rim, clap, hats, toms, ride, crash, percussion (it reads the file names).</li>
+  <li><b>Choose files…</b> or <b>drag WAV files</b> onto the tab or onto a pad. Dropping on one pad fills that pad and the following ones.</li>
+  <li>Click a pad to choose its file. Click the small <b>▶</b> to hear it. <b>Right-click</b> clears a pad. <b>Drag a pad onto another</b> to swap them.</li>
+  <li><b>Sort by drum type</b> and <b>Clear all</b> are at the top.</li>
+</ul>
+
+<h3>Synthesised hits</h3>
+<p>Every pad has a small teal <b>SYNTH</b> square in its bottom-right corner. It opens the <b>Drum Synth</b> window (also <b>Create ▸ Drum Synth (one hit)…</b>, <kbd>⌘D</kbd>): an analogue-style voice in the manner of the old Syndrum / Syncussion pads, an oscillator whose pitch sweeps downward, mixed with noise. Choose <b>Kick, Snare, Tom, Syn Tom, Hat, Clap, Perc</b> or <b>808 Kick</b>; six sliders (their labels change with the type: Pitch, Sweep, Decay, Click or Noise, Tone, Drive) shape it; <b>Randomise</b> gives a new hit of that kind; <b>Hear it</b> plays it; <b>Send to pad N</b> puts it on the pad. <b>Synthesise a kit</b> fills all sixteen pads at once; press it again for a different kit. <b>Synthesise a sound</b> (next to it) opens the synth for the first empty pad.</p>
+<p><b>808 Kick</b> is a bass drum in the manner of the classic analogue drum machine: a sine wave with a quick pitch drop that settles into a slow droop. <b>Pitch</b> sets the note (about 34 to 80 Hz), <b>Punch</b> sets how far and how fast the pitch falls at the start, <b>Decay</b> runs from a short thump to a sub tail of nearly two seconds, <b>Click</b> adds a soft beater click, <b>Tone</b> goes from a pure sine to a rounder, fatter wave, and <b>Drive</b> adds saturation. Long tails use a lot of memory; the kit builder shortens them to fit.</p>
+
+<h3>Kit layout</h3>
+<table>
+<tr><th>Layout</th><th>How it works</th></tr>
+<tr><td>16 different hits</td><td>Pads 1–8 go into bank A (Map 1), pads 9–16 into bank B (Map 9). A preset in <b>Split</b> mode plays bank A below pad 9's key (G#1) and bank B from there up. Each hit sits on its own key: C1 to D#2.</td></tr>
+<tr><td>8 drums × 2 layers (switch)</td><td>Pads 1–8 are the <b>soft</b> hits and pads 9–16 the <b>hard</b> hits of the same eight drums, on the same keys C1–G1. A <b>Velocity switch</b> preset plays the soft map normally and the hard map when you play harder than velocity 64.</td></tr>
+<tr><td>8 drums × 2 layers (crossfade)</td><td>The same, but the hard layer fades in as you play harder.</td></tr>
+</table>
+<p>In the layered layouts, a folder or a group of dropped files is paired automatically using names such as <i>Kick_soft / Kick_hard</i>, <i>Snare v1 / v2</i>, <i>Tom pp / Tom ff</i>; files with no such words are paired in name order (first soft, second hard).</p>
+
+<h3>Quality, length and memory</h3>
+<ul>
+  <li><b>Quality</b>: <i>Automatic</i> picks the cheapest sample rate for each hit that keeps its top end (a hi-hat needs more than a kick), or you choose one rate for all.</li>
+  <li><b>Longest hit</b>: <i>Fit to memory</i> shortens long tails only as much as needed, separately for each bank, or you set a limit (0.5 s to 4 s).</li>
+  <li><b>Trim silence</b> removes silence at the start and end of each hit; <b>Even loudness</b> normalises each.</li>
+  <li>Two memory bars show bank A and bank B. With the 512KW expansion there is twice the room.</li>
+</ul>
+
+<h3>Building the kit</h3>
+<p>Give the kit a <b>name</b>, choose the <b>preset</b> that will play it, and press <b>Build kit</b>. The program asks for confirmation if samples will be replaced, saves a <b>backup</b> of everything, writes the samples (one-shots: no loops, filter fully open, short release), sets Map 1 and Map 9 so each hit is on its own key, and sets the preset. The whole build is <b>one undo step</b>: <kbd>⌘Z</kbd> restores every sample and setting that was there before.</p>
+<div class="note">The exact behaviour of the split key (whether the split key itself plays the left or the right bank) depends on the Prophet. If the split is one key out on your machine, move the split point one key on the Presets page (Keyboard ▸ Split).</div>
+
+
+<h2>13 &nbsp; Sending to and receiving from the Prophet</h2>
+
+<h3>Send to Prophet</h3>
+<p>The <b>Send to Prophet</b> button (and <b>Transfer ▸ Transfer to Prophet</b>) sends all samples, sounds, maps and presets. The sampler's sample memory is cleared first, then every sample is sent in turn, so the transfer takes <b>a few minutes</b>. <b>A backup copy of everything is saved automatically</b> before it starts.</p>
+<p>The <b>Transfer window</b> shows a pixel wizard carrying each sample cube along a keyboard. Two levels of progress are shown:</p>
+<ul>
+  <li>the <b>coloured bar</b> is the sample being sent right now;</li>
+  <li>the row of <b>numbered keys</b> is the whole transfer: one more key lights for each sixteenth that is done, weighted by the size of each sample.</li>
+</ul>
+<p>The text under the bar says <i>SENDING OVER MIDI…</i> (or <i>RECEIVING…</i>) with the percentages. MIDI is slow; be patient.</p>
+
+<h3>Receiving reliably</h3>
+<p>Receiving samples over MIDI can fail on some setups, because bytes occasionally go missing on the way from the Prophet. The editor has two options for this, both on the <b>Options</b> menu, and both are <b>on every time the program starts</b>:</p>
+<ul>
+  <li><b>Receive with handshake</b>: the Prophet waits for the computer to acknowledge each packet.</li>
+  <li><b>Piece samples together from several passes</b>: a damaged packet no longer restarts the whole sample. The program keeps every intact packet, carries on to the end of the sample, then asks for it again and fills in only the packets that are still missing. The Transfer window shows the pass number and how many packets are missing. Most samples finish in two passes; a sample is given up after twenty.</li>
+</ul>
+<p>A full receive of six samples took about six minutes. Save the result as soon as it finishes (<b>File ▸ Save</b>).</p>
+
+<h3>The Transfer window</h3>
+<p>Two animations are available under <b>Options ▸ Transfer animation</b>: the wizard carrying sample cubes along a keyboard, or a Macintosh Classic sending cubes down a MIDI cable to a Prophet 2000, whose display shows the sample number. Choosing one plays a six-second preview.</p>
+
+<h3>Other transfer commands</h3>
+<table>
+<tr><th>Command</th><th>Meaning</th></tr>
+<tr><td>Transfer to PC</td><td>Reads all samples, sounds, maps and presets from the Prophet.</td></tr>
+<tr><td>Get all parameter / Send all parameter</td><td>Reads or sends only the parameters (no sample audio), which is much faster.</td></tr>
+<tr><td>Send Panic</td><td>Sends all-notes-off if a note hangs.</td></tr>
+<tr><td>Online</td><td>While on, edits you make are sent to the Prophet as you make them.</td></tr>
+</table>
+
+
+<h2>14 &nbsp; Files, disks, backups and undo</h2>
+
+<h3>Project files</h3>
+<p><b>File ▸ Save</b> writes everything (samples, sounds, maps, presets) to one <code>.p2k</code> file; <b>File ▸ Load</b> reads it. The window title gets a small <b>•</b> when you have changes that are not saved; if you load, import a disk or quit with unsaved changes, the program asks whether to save first. <b>Discard</b> resets to a blank state.</p>
+
+<h3>Disk images (Gotek / HFE)</h3>
+<p><b>File ▸ Import Disk Image…</b> reads <code>.hfe</code>, <code>.img</code> or <code>.ima</code> floppy images made for the Prophet 2000/2002. <b>Export Disk Image…</b> writes the current contents as an image your Gotek or floppy tools can use. The program uses the memory setting (256KW or 512KW) to build the right layout.</p>
+
+<h3>Automatic backups</h3>
+<p>Before every <b>Send to Prophet</b> and every <b>Build kit</b>, a copy is saved in <code>~/Library/Application Support/Prophet2012/Backups/</code>. The newest twenty are kept. A backup is an ordinary <code>.p2k</code> file: <b>File ▸ Load</b> opens it.</p>
+
+<h3>Undo and redo</h3>
+<p><b>Edit ▸ Undo</b> (<kbd>⌘Z</kbd>) and <b>Redo</b> (<kbd>⇧⌘Z</kbd>) cover changes to sounds, maps and presets (a slider drag counts as one step) and also the <b>deletion of a sample</b>, which brings the audio back. A kit build and a multisample import are single steps. Undo does not cover edits made inside the Wave Designer window before you send, or the names of presets.</p>
+
+
+<h2>15 &nbsp; Memory: 256KW and the 512KW expansion</h2>
+
+<table>
+<tr><th></th><th>Standard Prophet 2000</th><th>With the memory expansion</th></tr>
+<tr><td>Sample memory</td><td>256K words</td><td>512K words</td></tr>
+<tr><td>Each bank (A, B)</td><td>128K words (about 127 KW usable)</td><td>256K words</td></tr>
+<tr><td>Bank A holds</td><td>samples 1–8</td><td>samples 1–8</td></tr>
+<tr><td>Bank B holds</td><td>samples 9–16</td><td>samples 9–16</td></tr>
+</table>
+<p>A <b>word</b> is one sample point. At 15.625 kHz a 128K bank holds about 8 seconds in all; at 31.25 kHz about 4; at 41.667 kHz about 3. That is why the program works so hard to choose the lowest sample rate that keeps a sound's character.</p>
+<p>Everything that depends on memory follows your setting: the bars, the import advice, <b>Fit to memory</b>, the drum kit fit, generative presets, Automap and disk images. Set it right on the first launch, or later with the memory badge.</p>
+
+
+<h2>16 &nbsp; Comfort and accessibility</h2>
+
+<ul>
+  <li><b>View ▸ Text &amp; Controls Size</b>: Standard, Large (the default), Larger and Largest. Everything scales: text, buttons and spacing.</li>
+  <li><b>View ▸ High Contrast</b> raises the contrast of text and controls.</li>
+  <li><b>View ▸ Reduce Motion</b> stops animations (the Transfer wizard, the HEX flames, pulsing tabs) and shows still pictures.</li>
+  <li><b>View ▸ Zoom In / Zoom Out / Actual Size</b> (<kbd>⌘=</kbd> <kbd>⌘-</kbd> <kbd>⌘0</kbd>) and <b>Scale Everything to Fit Window</b>.</li>
+  <li>Hover tooltips on every control; <b>F1</b> for a guide to the current page.</li>
+  <li>Minimum text size is 12 points throughout.</li>
+</ul>
+
+
+<h2>17 &nbsp; <span class="tab-440">The Studio 440</span></h2>
+
+<p>The <b>Studio 440</b> tab (<kbd>⌘6</kbd>) works with a Sequential Studio 440 drum sampler. It is built as a <b>guided flow of three steps</b>, shown in the bar across the top: <b>1 Load sounds</b>, <b>2 Edit</b>, <b>3 Send or save</b>. Only the current step's controls are on the screen. The 32 pads, the sound memory bar and the red dot-matrix display stay in view the whole time, and the display tells you what the step is for. Click a step in the bar to go there, or use the <b>Next</b> and back buttons. Sounds that arrive on the pads lead you on to Edit by themselves. The tab is red, black, grey and white, and its readouts are drawn like the 440's own display.</p>
+<figure><img src="img/s440.jpg" alt=""><figcaption>The Studio 440 tab, Sounds and kit: the pads, the sound memory bar, the display and the four ways to load sounds.</figcaption></figure>
+<p>Two <b>sub-tabs</b> sit along the top of the tab: <b>Sounds and kit</b> (the three steps described here) and <b>Sequencer</b> (chapter 18). <kbd>⌘6</kbd> opens the tab and <kbd>⌘7</kbd> goes straight to the Sequencer.</p>
+<ul>
+  <li><b>The pads</b> are the 440's 32 sound slots, laid out like its pads. Light grey = holds a sound; a white dot = the audio is here in the program. Click a pad to select it.</li>
+  <li><b>Sound RAM</b> is the 440's sample memory (512 KW, or 256 KW for a one-sided disk), drawn like the bars on the Samples page: one segment per pad in pad order, as wide as the sound is long, free space at the end, and a red "% used" figure that warns if you overfill. Click a segment to select its pad.</li>
+</ul>
+
+<h3>What you need for the live 440</h3>
+<ul>
+  <li>A 440 running <b>OS 2.30 or later</b> (MIDI Sample Dump). Disk images, your own files, the editor and the disk writer need no 440.</li>
+  <li>Two MIDI cables: the 440's <b>MIDI OUT A</b> to your interface's MIDI input and your interface's MIDI output to the 440's <b>MIDI IN</b>.</li>
+  <li>The 440's <b>IN: channel</b> (System, MIDI 1, Channels) the same as this program's MIDI channel (<b>Options ▸ Config</b>), the <b>sequencer stopped</b>, and no disk or edit screen open on the 440.</li>
+</ul>
+<p>The program remembers your MIDI ports <b>by name</b>. Under <b>MIDI ports</b> in the first step you can see or change them.</p>
+
+<h3>Step 1: Load sounds</h3>
+<p>Four cards, one for each place sounds can come from:</p>
+<table>
+<tr><th>Card</th><th>What it does</th></tr>
+<tr><td><b>From the 440 over MIDI</b></td><td><b>Find sounds</b> asks the live 440 which slots hold a sound (about twenty seconds; the 440 may show "Midi dump halted by the receiver", which is normal). <b>Fetch pad</b> and <b>Fetch all</b> take them out. Every sample is received in <b>repeated passes</b>: anything damaged or lost on the way is asked for again until it is whole. <b>Stop</b> cancels. Over MIDI the 440 sends only the sound and its loop points: for its other settings, use a disk image.</td></tr>
+<tr><td><b>From a disk image</b></td><td><b>Open disk image…</b> reads a <code>.hfe</code> or <code>.img</code> of a 440 <b>sound disk</b>; every sound appears on the pads with all of its settings. You can also drop the file onto the window. Sequence and program disks are not read yet.</td></tr>
+<tr><td><b>From your own files</b></td><td><b>Import files…</b> takes WAV or AIFF files (or drag them onto the pads; dropping on a used pad replaces it). <b>Rate</b> chooses the sample rate, <b>Trim silence</b> and <b>Normalise</b> are applied as they go in, and <b>Sound RAM</b> says whether you are building for a two-sided or a one-sided disk. Changing the Rate re-makes the selected pad from its original file, so you can trade quality for memory and watch the bar. A file that does not fit is refused, with how much room it needs and how much is free. <b>Drag a pad onto another pad</b> to move its sound there, or onto a pad that holds a sound to swap the two: the sound takes its settings with it, and the display shows MOVE or SWAP while you drag. Undo is on the Wave tab. <b>Names:</b> the whole file name is kept on the pad and shown complete on the display (long names get smaller dots); only the first eight letters are written to a disk, because that is all the 440's disk format holds. <b>Auto-arrange pads</b> puts the sounds in a General-MIDI-style order from the names: kicks first, then snares, claps and rims, closed hats, open hats, toms, congas and other percussion, cymbals, and everything else, packed from pad 1. It is one undo step, and a name it does not recognise goes at the end. <b>Double-click a pad</b> to hear it.</td></tr>
+<tr><td><b>From the Prophet</b></td><td><b>Copy from Prophet</b> copies the Prophet's samples onto pads 1 to 16 with the audio and rate unchanged. Dropping a Prophet 2000 disk image on the tab does the same.</td></tr>
+</table>
+<p><b>Clear everything</b> forgets all pads, samples and any open disk in this tab (it never touches the real 440 or the Prophet side).</p>
+
+<h3>Step 2: Edit</h3>
+<p>The selected pad is named at the top. <b>Name</b> renames it (up to eight characters). <b>Editing</b> chooses which parameter set the sliders change: <b>Set A</b> (normal), <b>Set B</b> (ALT PARAMS) or <b>Both sets together</b>; <b>Copy A to B</b> copies one onto the other. <b>Remove pad</b> empties the pad; <b>Revert edits</b> appears when you have changed an opened disk. The sub-tabs:</p>
+<h4>Wave</h4>
+<p>The pad's audio as a <b>red waveform</b>, with the play start and end (<b>S</b>, <b>E</b>) and the loop points (<b>L</b>, <b>R</b>). <b>Drag</b> on the waveform to select; <b>drag the flags</b> to move the points; <b>scroll</b> to zoom. Tools, which act on the selection or on the whole sound: <b>Reverse</b>, <b>Trim</b> (keep the selection, or what plays between S and E), <b>Cut</b>, <b>Silence</b>, <b>Fade in</b>, <b>Fade out</b>, <b>Normalise</b>, <b>Gain…</b>, <b>EQ…</b>, <b>Blend…</b> and <b>Record…</b> (the same windows as on the Prophet side, working on pads), with <b>Undo</b> and <b>Redo</b> (forty steps). <b>Zoom in/out</b>, <b>Fit</b> and <b>Selection</b> change the view. <b>Loop</b> switches the loop on, <b>Loop = selection</b> makes the selection the loop, <b>Zero-cross loop</b> moves the loop points to the nearest zero crossings so the loop does not click, and <b>Snap to zero</b> does the same as you drag.</p>
+<p><b>Audition.</b> <b>Hear as 440</b> plays the pad the way the 440 would, with its settings: the sample at the key you choose (root key by default), its loop, the pitch envelope, a low-pass filter with its envelope and key tracking, and the amplifier envelope, for the velocity and the "held" time you set and for Set A or Set B. <b>Hear plain</b> plays the stored audio. Hear as 440 is an <b>approximation</b>: the 440's real time and cutoff scales are not published as numbers, so they are estimated.</p>
+<h4>Sample, Amplifier, Filter, Pitch, Voice</h4>
+<table>
+<tr><th>Tab</th><th>Controls</th></tr>
+<tr><td><b>Sample</b></td><td><b>Root key</b> and <b>Highest key</b> (0–87, shown with the note name), <b>Fine tune</b> (6.25-cent steps), the loop keys (<b>Loop</b>, <b>Ping-pong</b>, <b>Reverse</b>, <b>Release</b>) and the numbers for <b>Play start/end</b> and <b>Loop start/end</b>.</td></tr>
+<tr><td><b>Amplifier</b></td><td><b>Level</b> (0–31) with its velocity amount; for <b>Attack</b>, <b>Sustain</b> and <b>Release</b> the value, the <b>pitch track</b> amount and the <b>velocity</b> amount. A <b>Gated</b> sustain holds as long as the key is down.</td></tr>
+<tr><td><b>Filter</b></td><td><b>Cutoff</b> (0–99) and its pitch track, <b>Envelope</b> amount and its velocity, then <b>Attack</b>, <b>Sustain</b> and <b>Release</b> as above.</td></tr>
+<tr><td><b>Pitch</b></td><td>The pitch envelope: <b>Depth</b> (up or down) and <b>Rate</b> with their pitch-track and velocity amounts, and a <b>Gated</b> key.</td></tr>
+<tr><td><b>Voice</b></td><td><b>Voice</b> (dynamic, or fixed to one of the eight), <b>Pan follows pitch</b>, <b>Trig-in release mod</b> and <b>MIDI out</b> (off, Out A or Out B, with the channel).</td></tr>
+</table>
+<p>Pitch-track and velocity amounts run from −99 to +99. The numbers are the 440's own raw values; check a new setting against the 440's screen the first time.</p>
+<div class="note">If you change the <b>audio</b> of an opened disk, the program asks first and turns the disk into a kit. When you save, the sounds are packed again onto a new disk image, with the disk you opened used as the base (it is never changed). Changes to settings alone keep the disk's layout exactly.</div>
+
+<h3>Step 3: Send or save</h3>
+<table>
+<tr><th>Card</th><th>What it does</th></tr>
+<tr><td><b>To the 440 over MIDI</b></td><td><b>Send audio to 440</b> sends the pad's audio to the live 440 under the <b>same number</b> as the pad, after asking (all pads or this pad only). <b>Whatever the 440 holds in that slot is replaced</b>, and the new sound gets the 440's default settings and the name MIDIdata. If the 440 refuses (its sample memory is full, or it is busy), the display says so. Free some memory on the 440 first.</td></tr>
+<tr><td><b>To a disk for the 440</b></td><td>Everything you set (audio, loops, filter, envelopes, pitch envelope) is written. <b>New disk image…</b> formats and writes a complete <code>.hfe</code> by itself: you only choose its name, and no other disk is needed. <b>Into an image…</b> lets you pick an existing disk image and writes the kit into it, replacing the sounds on it. Before it does, the program asks you to confirm and makes a <b>backup copy</b> of that file beside it (its name ends in <code>-backup-</code> and the date and time). Nothing else is touched. <b>Blank disk…</b> saves an empty, formatted disk to use later: choose <b>Sample</b> or <b>Sequence</b> and a name. Both are the same disk, with its type left undecided, so the 440 takes sounds or sequences the first time you save to it and makes it that kind (a disk already marked as sounds would warn "not empty"). Copy the result to your Gotek and load it on the 440 like any sound disk. If you opened a disk and only changed settings, both choices keep its layout exactly.</td></tr>
+<tr><td><b>To the Prophet</b></td><td><b>Send this pad</b> puts the selected pad into the Prophet sample slot you choose; <b>All pads</b> fills the Prophet's empty slots in order, as one undo step, and leaves out what does not fit.</td></tr>
+<tr><td><b>To a file</b></td><td><b>Save pad as WAV…</b> saves the selected pad at its own sample rate. <b>Save all pads as WAV…</b> saves every pad that holds a sound (from a disk image, the live 440 or your own files), one file each into a folder you choose, named by pad and name (for example <code>01 KICK.wav</code>).</td></tr>
+</table>
+
+<h3>Studio 440 troubleshooting</h3>
+<table>
+<tr><th>You see</th><th>Check</th></tr>
+<tr><td>"No answer" or nothing found</td><td>The cables (OUT A to your interface's input); the <b>MIDI ports</b> in step 1 (the UltraLite or whichever interface you use); the 440's IN: channel against Options ▸ Config; the sequencer stopped; no disk or edit screen on the 440.</td></tr>
+<tr><td>The 440 shows "Sample not there"</td><td>That slot is empty. Load a sound disk into the 440, then Find sounds again.</td></tr>
+<tr><td>A fetch is slow</td><td>Receiving over MIDI can lose data; the program asks again for the missing pieces. Leave it running.</td></tr>
+<tr><td>Send audio says the 440 refused it</td><td>The 440's sample memory is probably full. Delete a sound on the 440, or reset it, and try again.</td></tr>
+<tr><td>A saved disk will not load on the 440</td><td>Check that the kit fits the sound memory and that the file is the <code>.hfe</code> your Gotek is set to use (a power cycle of the Gotek and the 440 clears an odd state). Copy the Log (<b>View ▸ Show Log</b>) when you ask for help.</td></tr>
+<tr><td>The 440 says <b>"Disk not blank"</b> or <b>"Corrupted or unknown format"</b></td><td>Do not use the 440's <b>Format</b> on these disks: the disks this program writes are <b>already formatted</b>, and the 440 only prints "not blank" in Format. A Gotek cannot reformat an image file, and a failed format can damage the copy on the stick, so copy the file onto it again. Use <b>Save sounds</b> or <b>Save sequences</b> directly.</td></tr>
+</table>
+<div class="note"><b>What is not done yet:</b> reading 440 program disks and the 440's hard-disk banks. <b>Tested on a real 440:</b> finding, fetching and playing sounds; opening disks; saving a disk that loads and plays; sending audio over MIDI (read back identical); and saving sounds onto the blank disks this program makes. Sequence disks written by this program read back identically in the program; check the first one on your 440 before relying on it.</div>
+
+<h3>Quitting during a transfer</h3>
+<p>If you quit the program while a transfer to or from the 440 is running, it asks first. If you carry on, it tells the 440 to <b>cancel</b>, so the 440 is not left waiting for data. The same happens if the program is closed by the system or restarted. A forced quit or a power cut cannot do this: press <b>STOP</b> on the 440 if it stays on a transfer screen.</p>
+
+
+<h2>18 &nbsp; <span class="tab-440">The Studio 440 Sequencer</span></h2>
+
+<p>The <b>Sequencer</b> sub-tab of the Studio 440 tab (<kbd>⌘7</kbd>) opens the sequences on a 440 <b>sequence disk</b> as a <b>drum grid</b> you can play and edit, and saves them back to a disk the 440 loads, or as standard <b>MIDI files</b>. It plays the samples on the pads of <b>Sounds and kit</b>, so you hear your own kit.</p>
+<figure><img src="img/seq.jpg" alt=""><figcaption>The Sequencer: a sequence from a 440 disk as a drum grid, with the sequence list, its settings, the sounds for playback and the disk buttons.</figcaption></figure>
+
+<h3>Opening sequences</h3>
+<ul>
+  <li><b>Open disk…</b> on the Sequencer reads a <code>.hfe</code> or <code>.img</code> sequence disk. Opening a sequence disk from <b>Sounds and kit</b> (or dropping it on the window) offers <b>Open in the Sequencer</b> or <b>Export MIDI files…</b>.</li>
+  <li>The <b>Sequences</b> list shows each sequence by its number on the disk, with name, bars and tempo. <b>New</b> makes a 4-bar sequence at 120 BPM in the first free place, <b>Copy</b> duplicates the selected one and <b>Delete</b> empties it (undo brings it back). A disk holds 99.</li>
+</ul>
+
+<h3>The grid</h3>
+<p>Each row is one of the 440's 32 sounds, named from the pad when it has a sample; the red dot beside a name means that sound has a sample to play and a grey dot means it will play a short tone instead. Columns are steps, with bar lines in red and beat lines in grey. <b>Grid</b> chooses the step size: 1/4, 1/8, 1/16, 1/32, or 1/8 and 1/16 triplets. Hits that fall between steps are drawn narrow at their exact place.</p>
+<table>
+<tr><th>Do this</th><th>To get this</th></tr>
+<tr><td><b>Click</b> an empty step</td><td>A hit. Click it again to remove it. <b>Drag</b> across steps to paint (or to erase, if you started on a hit).</td></tr>
+<tr><td><b>Double-click</b> a step</td><td>A <b>half-velocity</b> hit (soft), or softens one that is there.</td></tr>
+<tr><td><b>Right-click</b> (or <kbd>Control</kbd>-click) a hit</td><td>Cycles how hard it hits: accent, normal, soft. Brighter red is harder.</td></tr>
+<tr><td><b>Click</b> a row name</td><td>Plays that sound's sample.</td></tr>
+<tr><td><b>Right-click</b> a row name</td><td>Hear it, or use a WAV or AIFF file for that sound.</td></tr>
+</table>
+<p><b>Show</b> chooses the rows: <b>Sounds in use</b> (the rows the sequence uses; <b>Add a row</b> adds any sound and <b>Hide empty rows</b> tidies up) or one of the <b>four banks</b> of eight pads (sounds 1–8, 9–16, 17–24, 25–32), each with all eight rows. The 440 numbers sounds in banks of eight: one pad plays one sound from each bank. <b>Undo</b> and <b>Redo</b> step through your edits; <b>Clear hits</b> empties the sequence.</p>
+
+<h3>This sequence</h3>
+<p><b>Name</b> (up to eight letters), <b>Bars</b> (1–99), <b>Tempo</b> in BPM and the <b>Time</b> signature (numerator and a denominator of 2, 4, 8, 16 or 32). Changing bars or the time signature drops hits that no longer fit. Time is kept in <b>clicks</b>, 24 to a quarter note, as the 440 does.</p>
+
+<h3>Sounds for playback</h3>
+<p>The card shows how many of the 32 sounds have samples. <b>Load sound disk…</b> opens a 440 sound disk straight onto the pads, which is the quickest way to give a sequence the kit it was made with; you can also fetch sounds from the live 440 or import files on <b>Sounds and kit</b>. <b>Play</b> mixes the whole sequence from those samples (velocity changes the level) and loops it with a playhead; edits while it plays are heard at once. It plays through the audio output chosen in Options.</p>
+
+<h3>Saving</h3>
+<ul>
+  <li><b>Save disk…</b> writes <b>all</b> the sequences as a formatted two-sided sequence <code>.hfe</code> for your Gotek. On the 440 use <b>Disk, Load sequences</b>. The directory, block list, song list and notes are written twice (side 1 holds the backup copy), as the 440 does.</li>
+  <li><b>Export MIDI…</b> saves the selected sequence as a Format 1 MIDI file: tempo and time signature on the first track and one track per 440 track used. Pad hits become notes on channel 10 (sound set B on channel 11), sound 1 being note 36 (C1), sound 2 note 37, and so on; MIDI notes you recorded keep their channels.</li>
+</ul>
+
+<h3>What it does not do (yet)</h3>
+<ul>
+  <li>Pad <b>pitch, pan and level</b> are kept in the sequence and written back to disk, but are not heard in playback or written to MIDI files.</li>
+  <li>Songs, the cue list and the 440's system settings are not edited. System exclusive messages are not written back.</li>
+  <li>Playing a sequence from the program over MIDI to the 440 and the Prophet is not built yet; playback is through the computer's audio.</li>
+  <li><b>First check on the 440:</b> sequence disks written by this program read back identically in the program, but test the first one on your 440.</li>
+</ul>
+<div class="note"><b>For the curious.</b> A sequence disk keeps the sequence directory and block list in the 256-byte sixth sector of consecutive tracks, and the notes in 1&nbsp;KB blocks chained by the block list. The format was worked out from sequence disks saved by a real 440 and the released PointSource Studio 440 OS documentation; no Sequential code is in this program.</div>
+
+
+<h2>19 &nbsp; Keyboard shortcuts</h2>
+
+<table>
+<tr><th>Keys</th><th>Action</th></tr>
+<tr><td><kbd>⌘1</kbd> … <kbd>⌘7</kbd></td><td>Go to Samples, Sounds, Maps, Presets, Drums, Studio 440 (Sounds and kit), Studio 440 Sequencer</td></tr>
+<tr><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td><td>Undo / Redo</td></tr>
+<tr><td><kbd>⌫</kbd> or <kbd>Delete</kbd></td><td>Delete the selected sample (Samples, and the current sound on Sounds) or remove the selected zone from a map. Does nothing while you are typing in a field.</td></tr>
+<tr><td><kbd>Return</kbd></td><td>Rename the selected sample (Samples page)</td></tr>
+<tr><td>Double-click</td><td>On a sample: open it in the Loop Editor. On an empty slot: import. On a map zone: open the sound.</td></tr>
+<tr><td>Double-click (Studio 440)</td><td>On a pad: play it. On a Sequencer step: a half-velocity hit.</td></tr>
+<tr><td><kbd>⌘G</kbd></td><td>Generative Presets</td></tr>
+<tr><td><kbd>⌘D</kbd></td><td>Drum Synth (one hit)</td></tr>
+<tr><td><kbd>⌘B</kbd></td><td>Blend Two Samples</td></tr>
+<tr><td><kbd>⌘R</kbd></td><td>Record a Sample</td></tr>
+<tr><td><kbd>⌘=</kbd> <kbd>⌘-</kbd> <kbd>⌘0</kbd></td><td>Zoom in, out, actual size</td></tr>
+<tr><td><kbd>F1</kbd></td><td>Workflow Guide for the current page</td></tr>
+</table>
+
+
+<h2>20 &nbsp; Troubleshooting</h2>
+
+<table>
+<tr><th>Problem</th><th>What to try</th></tr>
+<tr><td>Nothing happens when I send</td><td>Check <b>Options ▸ Config</b>: the MIDI Output Device and channel. Make sure the Prophet's MIDI In is connected to that output and that it is on and idle. The Log (<b>View ▸ Show Log</b>) shows what the program tried.</td></tr>
+<tr><td>"No response" before any preset arrives</td><td>The Prophet is not answering at all. Check that it has fully started, that its MIDI channel is 1, and that the cables are the right way round: interface <b>Out</b> to Prophet <b>MIDI In</b>, Prophet <b>MIDI Out</b> to interface <b>In</b>. Playing notes on the Prophet and from the computer is a quick test of both directions. If it still does not answer, switch the Prophet off and on and try again.</td></tr>
+<tr><td>Receiving a sample keeps restarting ("only received ... retry")</td><td>Bytes are being lost between the Prophet and the Mac. Make sure <b>Receive with handshake</b> and <b>Piece samples together from several passes</b> are ticked. A different USB MIDI interface, or saving the sounds to a Gotek disk and importing the disk image, avoids the problem.</td></tr>
+<tr><td>"No response" during a transfer</td><td>The Prophet did not answer. Check both MIDI cables, the MIDI interface and the channel, then try again. <b>Transfer ▸ Send Panic</b> clears a stuck state.</td></tr>
+<tr><td>The transfer is slow</td><td>MIDI moves only about 3 KB a second, so a full memory takes minutes. Sending fewer or smaller samples is the only way to shorten it.</td></tr>
+<tr><td>A sound file will not load</td><td>The message names the reason. Compressed audio (MP3, AAC, FLAC, ADPCM) must first be saved as plain PCM WAV or AIFF; other bit depths and float files are accepted.</td></tr>
+<tr><td>A sample does not fit</td><td>Use a lower sample rate, trim it, or press <b>Fit to memory</b>. Check that the memory setting (256KW / 512KW) matches your machine.</td></tr>
+<tr><td>I deleted something by mistake</td><td><kbd>⌘Z</kbd> restores it. After a send or kit build, open the newest file in the Backups folder.</td></tr>
+<tr><td>The notes sound an octave off</td><td>The root key of the sound decides the pitch. Use <b>Detect pitch</b> on the Sample Configuration page or set it with the <b>Edit</b> menu under the piano.</td></tr>
+<tr><td>The window is tiny / huge</td><td><b>View ▸ Actual Size</b> (<kbd>⌘0</kbd>) or <b>Text &amp; Controls Size</b>.</td></tr>
+</table>
+
+
+<h2>21 &nbsp; Transfer problems: step by step</h2>
+
+<p>MIDI is old, slow and unforgiving, and a Prophet that has been sitting idle can be fussy. If a transfer fails, work down this list. Each step rules something out, so do them in order and stop as soon as it works.</p>
+
+<h3>Step 1: is the Prophet ready?</h3>
+<ul>
+  <li>Switch the Prophet off and on, and wait until it has fully started before you touch the program.</li>
+  <li>Make sure no disk activity is going on, and that nothing else is sending MIDI to it.</li>
+  <li><b>Never force-quit the program while a transfer is running.</b> The Prophet is then left waiting for a conversation that no longer exists, and may not answer anything until it is switched off and on. Quit normally (<kbd>⌘Q</kbd>). If a transfer must be stopped, use <b>Transfer ▸ Send Panic</b>.</li>
+</ul>
+
+<h3>Step 2: are the cables and settings right?</h3>
+<table>
+<tr><th>Check</th><th>What it should be</th></tr>
+<tr><td>Cable 1</td><td>The interface's MIDI <b>Out</b> goes to the Prophet's <b>MIDI In</b>.</td></tr>
+<tr><td>Cable 2</td><td>The Prophet's <b>MIDI Out</b> goes to the interface's <b>MIDI In</b>.</td></tr>
+<tr><td>Options ▸ Config</td><td>The MIDI Input and Output devices are your interface (not something else on the list), and the channel matches the Prophet's (channel 1 unless you changed it).</td></tr>
+<tr><td>Options ▸ 512KW Memory Expansion</td><td>Ticked only if your Prophet really has the expansion.</td></tr>
+</table>
+
+<h3>Step 3: a two-minute test of each direction</h3>
+<ul>
+  <li><b>Prophet to computer:</b> open the piano on a Sounds page or any MIDI monitor and play keys on the Prophet. If notes show up, the Prophet's MIDI Out, its cable and the interface input work.</li>
+  <li><b>Computer to Prophet:</b> click keys on the program's on-screen keyboard (or play from another program). If the Prophet sounds, the other direction works.</li>
+  <li>If one direction fails, swap that cable and try again. Cables fail more often than you would expect.</li>
+</ul>
+
+<h3>Step 4: read the Log</h3>
+<p>Open <b>View ▸ Show Log</b>. It records every step. What the lines mean:</p>
+<table>
+<tr><th>You see</th><th>What it means and what to do</th></tr>
+<tr><td><code>TIMEOUT -> retry</code>, then <code>No response</code> on the very first preset</td><td>The Prophet is not answering at all. Go back to Step 1 and Step 2.</td></tr>
+<tr><td><code>PRESET_PARAM received</code> and <code>SOUND_PARAM received</code> lines running through</td><td>The Prophet is answering. The connection is fine.</td></tr>
+<tr><td><code>****INVALID PACKET received</code> followed by a short list of numbers, then <code>TIMEOUT -> retry</code></td><td>One message arrived with bytes missing. The program asks again. A few of these are normal; they only matter if it never gets past them.</td></tr>
+<tr><td><code>only received N of M words -> retry</code></td><td>A piece of the sample data arrived short. See Step 5.</td></tr>
+<tr><td><code>pass N done: X of Y packets still missing -> another pass</code></td><td>The program is working through it: it kept the good pieces and will fill in the missing ones on the next pass. This is normal and expected.</td></tr>
+<tr><td><code>sample complete after N pass(es)</code></td><td>That sample is finished and correct.</td></tr>
+<tr><td><code>CANCEL received</code> for an empty slot</td><td>The Prophet is saying that slot has no sample. Normal.</td></tr>
+<tr><td><code>FINISHED</code></td><td>The whole transfer is done.</td></tr>
+</table>
+
+<h3>Step 5: receiving samples keeps failing</h3>
+<p>Sometimes bytes go missing on the way from the Prophet to the computer. It depends on the interface and the cable, not on the program. Two options on the <b>Options</b> menu deal with it, and both start switched <b>on</b> every time the program opens:</p>
+<ul>
+  <li><b>Receive with handshake (slower, more reliable)</b>: the Prophet waits for the computer to acknowledge each packet.</li>
+  <li><b>Piece samples together from several passes (experimental)</b>: the program keeps every whole packet, carries on to the end of the sample, then asks for it again and fills in only what is still missing. Most samples finish in two passes.</li>
+</ul>
+<p>Be patient: each pass of a long sample takes about 40 seconds, and a full memory can take around ten minutes. The Transfer window shows the pass number and how many packets are missing; that number should shrink. When it finishes, <b>save straight away</b> with <b>File ▸ Save</b>.</p>
+<p>If it still will not finish (a sample is given up after twenty passes), try one of these:</p>
+<ul>
+  <li>Plug the interface directly into the computer rather than through a hub, and close other programs that use MIDI or audio.</li>
+  <li>Try a different USB MIDI interface. A cheap one is a useful test.</li>
+  <li>Skip MIDI for receiving: save the sounds from the Prophet to a floppy or Gotek disk and use <b>File ▸ Import Disk Image</b>. This is also much faster.</li>
+</ul>
+
+<h3>Step 6: sending to the Prophet</h3>
+<ul>
+  <li>Sending clears the Prophet's memory first and then writes everything. A backup of what is in the program is saved automatically before it starts (<code>~/Library/Application Support/Prophet2012/Backups/</code>); open it with <b>File ▸ Load</b> if you need it.</li>
+  <li>Sending is normally reliable and was tested on a real Prophet without a single retry. If it fails partway, the Prophet's memory is left half written. Repeat the whole send; do not play it until it has finished.</li>
+  <li>The send takes about 30 seconds per sample at the usual sample rates, so a full memory takes a few minutes.</li>
+</ul>
+
+<h3>When you ask for help</h3>
+<p>Send: (1) what you pressed, (2) what the Transfer window said, (3) the text of the Log from <b>View ▸ Show Log</b> (select all, copy), (4) which interface and cables you use, and (5) whether notes work in both directions from Step 3. That is usually enough to find the problem.</p>
+
+
+<h2>22 &nbsp; Specifications and limits</h2>
+<h3>The program</h3>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Platform</td><td>macOS 11 or later, Apple silicon (arm64). Signed for your own Mac, not notarised.</td></tr>
+<tr><td>Prophet 2000 / 2002</td><td>16 samples in two banks. Sample memory 256KW (two banks of 128K words) or 512KW (two banks of 256K) with the expansion. Samples are 12-bit and play at 15.625, 31.25 or 41.667 kHz. Maps 1 to G, each holding up to eight sounds.</td></tr>
+<tr><td>Files it reads and writes</td><td>Project files (<code>.p2k</code>); Prophet 2000 and Studio 440 disk images (<code>.hfe</code>, <code>.img</code>); WAV and AIFF audio; standard MIDI files (Studio 440 sequences).</td></tr>
+<tr><td>Backups</td><td>Saved automatically before every send to the Prophet and before a disk image is overwritten.</td></tr>
+</table>
+<h3>The Studio 440 tab</h3>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Sounds</td><td>32 sound slots (pads), two parameter sets each (A and B). Sample memory 512KW on a two-sided disk, 256KW on a one-sided disk. Sample rates 15.625, 31.25 and 41.667 kHz. Names up to eight letters on disk.</td></tr>
+<tr><td>Live transfer</td><td>MIDI Sample Dump Standard, on a 440 with operating system 2.30 or later. Sounds only; filters, envelopes and names are on disk.</td></tr>
+<tr><td>Disks</td><td>Two-sided Gotek <code>.hfe</code> images with 80 tracks. Sound disks and sequence disks are read; both are written, and blank formatted disks can be saved.</td></tr>
+<tr><td>Sequences</td><td>Up to 99 per disk, 24 clicks to the quarter note, sequence memory of 400 blocks of 1&nbsp;KB. Pad hits, MIDI notes and other MIDI events are kept; songs and system settings are not edited.</td></tr>
+</table>
+<h3>Where things are kept</h3>
+<p>Settings, MIDI and audio device names, backups and the Studio 440 log are in <code>~/Library/Application Support/Prophet2012/</code>.</p>
+<h2>23 &nbsp; Credits and notes</h2>
+
+<ul>
+  <li><b>Original editor:</b> Marius Goebel and Bertil, written for the Prophet 2000/2002 community.</li>
+  <li><b>macOS port, redesign and disk tools (2026):</b> James Bell and Claude: Apple Silicon build, panel look, disk-image import/export, the pages and tools described in this manual.</li>
+  <li><b>Prophet 2000 disk format:</b> Klaus Michael Indlekofer (p2000floppy): format documentation and reference tools.</li>
+  <li><b>Studio 440:</b> built from the Sequential Studio 440 operation manual, the released PointSource Studio 440 OS documentation (Sample Dump Standard notes and the sound parameter layout) and your own disks. No Sequential code is included in this program.</li>
+  <li>Built with wxWidgets, PortAudio, RtMidi and libsamplerate. Open source and free forever.</li>
+</ul>
+<h3>Where things are stored</h3>
+<ul>
+  <li>Settings: <code>~/Library/Preferences</code> and <code>~/Library/Application Support/Prophet2012/</code></li>
+  <li>Backups: <code>~/Library/Application Support/Prophet2012/Backups/</code></li>
+  <li>Preset names and page-layout choices: also in <code>~/Library/Application Support/Prophet2012/</code></li>
+  <li>MIDI ports and the audio device (remembered by name), and a record of what the Studio 440 tab sent and received, <code>studio440.log</code>: also in <code>~/Library/Application Support/Prophet2012/</code></li>
+</ul>
+<div class="warn"><b>Honest notes.</b> This program does not copy the Prophet 2000's own manual and is not affiliated with Sequential. Several features of version 2.0 (the single-sample tools, drum kits and generative presets) have been tested against the program's own checks and sample files; fine behaviour on a real sampler, especially the drum split key and the velocity-layer switching, depends on your hardware, so please test a new kit before relying on it, and keep the backups the program makes.</div>
+
+
+</body>
+</html>

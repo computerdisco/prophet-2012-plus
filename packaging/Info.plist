@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Prophet 2012 Plus</string>
+<key>CFBundleDisplayName</key><string>Prophet 2012 Plus</string>
+<key>CFBundleExecutable</key><string>Prophet2012</string>
+<key>CFBundleIconFile</key><string>Prophet2012</string>
+<key>CFBundleIdentifier</key><string>org.prophet2012.editor</string>
+<key>CFBundleVersion</key><string>2.0</string>
+<key>CFBundleShortVersionString</key><string>2.0</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>11.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>Recording a sample from your audio interface into the Prophet editor, and playing sounds through it.</string>
+<key>CFBundleDocumentTypes</key><array><dict>
+<key>CFBundleTypeExtensions</key><array><string>p2k</string><string>hfe</string><string>img</string></array>
+<key>CFBundleTypeName</key><string>Prophet 2000 Data</string>
+<key>CFBundleTypeRole</key><string>Editor</string></dict></array>
+</dict></plist>

@@ -1,0 +1,92 @@
+PROPHET 2012 PLUS: OPENING IT THE FIRST TIME
+============================================
+
+The first time you open the app, your Mac will probably stop it with a
+message like:
+
+   "Prophet 2012 Plus" cannot be opened because the developer cannot be
+   verified.
+
+or:
+
+   "Prophet 2012 Plus" is damaged and can't be opened.
+
+Nothing is wrong with the download. macOS shows this for any app that has not
+been "notarised" by Apple, which needs a paid developer account. The app is
+signed for your own Mac, and notarisation is planned. You only have to do the
+steps below ONCE.
+
+
+1. Put the app in your Applications folder
+------------------------------------------
+Open the disk image, then drag "Prophet 2012 Plus" onto the Applications
+shortcut next to it. (You can keep it anywhere, but Applications is tidiest.)
+
+
+2. Try to open it (it will be blocked, that is expected)
+---------------------------------------------------------
+Double-click "Prophet 2012 Plus" in your Applications folder. When the
+warning appears, click "Done" (or "OK"). Do not move it to the Bin.
+
+
+3. Allow it
+-----------
+macOS 13 (Ventura) and newer, including Sequoia:
+
+   a. Open System Settings.
+   b. Choose Privacy & Security.
+   c. Scroll down to the Security section. You will see a line saying
+      "Prophet 2012 Plus" was blocked.
+   d. Click "Open Anyway", then enter your Mac password or use Touch ID.
+   e. Click "Open" when asked.
+
+macOS 11 and 12:
+
+   Hold Control, click the app, choose Open, then click Open again.
+
+From now on it opens normally with a double-click.
+
+
+If it says the app is "damaged"
+-------------------------------
+This is the same protection, triggered by the way your browser downloaded the
+file. Open Terminal (Applications > Utilities > Terminal), paste this line,
+press Return, then open the app again:
+
+   xattr -dr com.apple.quarantine "/Applications/Prophet 2012 Plus.app"
+
+If you kept the app somewhere else, change the path to match.
+
+
+What you need
+-------------
+* A Mac with Apple silicon (M1, M2, M3, M4 and later), running macOS 11 or
+  newer. There is no Intel version yet.
+* A Sequential Prophet 2000 or 2002 and a MIDI interface, to send and receive
+  sounds. Without a Prophet you can still import, edit, build kits and make
+  disk images.
+
+
+If it still will not start, or mentions an "invalid" signature
+-------------------------------------------------------------
+This happens when the app has been copied out of a zip or a shared folder that
+damaged it. The best cure is to delete that copy, download the .dmg file again
+and drag the app out of it. Please do not pass the loose app on to others: share
+the .dmg file.
+
+If you cannot download it again, these two lines in Terminal repair a damaged
+copy (they make the program runnable again and re-sign it on your own Mac):
+
+   chmod +x "/Applications/Prophet 2012 Plus.app/Contents/MacOS/Prophet2012"
+   codesign --force --deep --sign - "/Applications/Prophet 2012 Plus.app"
+
+If your copy has a different name, change the path to match. Then use "Open
+Anyway" as described above.
+
+
+Still stuck?
+------------
+Tell us on the forum thread what your Mac model and macOS version are, and
+what the message says. A screenshot helps.
+
+The full Operation Manual is included with the download.
