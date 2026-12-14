@@ -179,7 +179,6 @@ void renderMachine(const Params &p, std::vector<float> &out)
                v = metal.next() + nz * (cym ? 0.10 : 0.30) * ex(t, tau) * nm;
                v = hp1(v, (cym ? (crash ? 2500.0 : 4000.0) : pick(0, 6000, 0, 3500, 4500)) * tm);
                v *= cym ? 0.65 * ex(t, tau) + 0.35 * ex(t, 0.02) : ex(t, tau) * std::min(1.0, t / 0.0015);
-               if(st == ST_909) v = floor(v * 32.0 + 0.5) / 32.0;          // the 909 played its metal from 6-bit memory
             }
             else                                                 // 808 and 606: six square waves through narrow bands
             {
@@ -216,6 +215,11 @@ void renderMachine(const Params &p, std::vector<float> &out)
             v = sine(a, 600.0 * pm) * ex(t, tau); break;
       }
       out[n] = (float)v;
+   }
+   if(st == ST_909 && (ty == T_HAT || cym))                       // the 909 played its metal from 6-bit memory (levelled first, so the tail survives)
+   {
+      float peak = 1e-6f; for(float x : out) peak = std::max(peak, fabsf(x));
+      for(float &x : out) x = (float)(floor(x / peak * 48.0 + 0.5) / 48.0);
    }
    if(sampled)
    {
