@@ -249,6 +249,7 @@ void kitPad(int style, int pad, unsigned roll, Params &p)
       if(pad == 9 || pad == 10) p.k[0] = 0.25f + 0.3f * (pad - 9);
       return;
    }
+   if(pad == 13 && (style == ST_909 || style == ST_606)) { p = Params(); p.style = style; randomise(T_CYMBAL, roll * 31 + 977u * pad, p); p.k[0] = 0.3f; }   // no cowbell there: a crash
    if(pad == 1) { p.k[0] -= 0.18f; p.k[2] += 0.22f; }           // a second kick: lower and longer
    if(pad == 3) { p.k[0] += 0.22f; p.k[4] += 0.12f; }           // a second snare: higher and brighter
    if(pad == 6) p.k[2] = 0.45f;                                 // closed, pedal and open hat
