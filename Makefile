@@ -16,6 +16,10 @@ MSRCS := $(wildcard src/*.mm)
 OBJS  := $(patsubst %.mm,$(BUILD)/%.o,$(MSRCS)) $(patsubst %.cpp,$(BUILD)/%.o,$(SRCS)) $(patsubst %.c,$(BUILD)/%.o,$(CSRCS)) $(BUILD)/rtmidi.o
 
 DEFS     := -MMD -DUSE_RTMIDI -D__MACOSX_CORE__ -DNDEBUG
+# PERSONAL=1 adds the measured drum sounds (src/drumdata.h, never published): see "make personal"
+ifeq ($(PERSONAL),1)
+DEFS     += -DP2K_PERSONAL_DRUMS
+endif
 CXXFLAGS := -std=c++14 -O2 -arch $(ARCH) -mmacosx-version-min=$(MINVER) $(WARN) $(DEFS) \
             -Isrc -Isrc/wavegen -I$(RTMIDI) -I$(DEPS)/include $(shell $(WXCONFIG) --cxxflags)
 CFLAGS   := -D__WXMAC__ -O2 -arch $(ARCH) -mmacosx-version-min=$(MINVER) $(WARN) $(DEFS) -Isrc -Isrc/wavegen
@@ -48,6 +52,7 @@ $(APP): $(BUILD)/Prophet2012 packaging/Info.plist
 	mkdir -p $(APP)/Contents/MacOS $(APP)/Contents/Resources
 	cp $(BUILD)/Prophet2012 $(APP)/Contents/MacOS/
 	cp packaging/Info.plist $(APP)/Contents/
+	$(if $(filter 1,$(PERSONAL)),sed -i "" "s|<string>2.0</string>|<string>2.1</string>|" $(APP)/Contents/Info.plist)
 	-cp packaging/Prophet2012.icns $(APP)/Contents/Resources/ 2>/dev/null
 	cp packaging/plus_logo.png $(APP)/Contents/Resources/
 	codesign --force --deep -s - $(APP)
@@ -61,9 +66,14 @@ dmg: $(APP)
 	hdiutil create -volname "Prophet 2012 Plus" -srcfolder dist/stage -ov -format UDZO dist/Prophet2012Plus-$(VERSION).dmg
 	rm -rf dist/stage
 
+# the build for the maker only, with the measured drum sounds: needs src/drumdata.h
+personal:
+	@test -f src/drumdata.h || { echo "src/drumdata.h is missing (personal build only)"; exit 1; }
+	$(MAKE) PERSONAL=1 BUILD=build-personal APP="Prophet2012-Personal.app"
+
 clean:
 	rm -rf $(BUILD) $(APP) dist
-.PHONY: all clean dmg check
+.PHONY: all clean dmg check personal
 -include $(OBJS:.o=.d)
 
 check:

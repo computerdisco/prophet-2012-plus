@@ -1,7 +1,7 @@
-// The drum-machine styles of the drum synth. No recordings of the originals are used: every hit is synthesised. Pitches, decay times and
-// noise bands of the 808, 909 and 606 voices were set by measuring hits from those machines; the DMX and LinnDrum voices (which played
-// recordings of acoustic drums) are modelled as drum shells, wires and metal in a small room, then played back at low resolution.
+// The drum-machine styles of the drum synth. No recordings of the originals are used: every hit is synthesised, from the measured tones
+// and noise of each machine (drummodel.h). The hand-made recipes below cover only the drums a machine never had.
 #include "drumsynth.h"
+#include "drummodel.h"
 #include <math.h>
 #include <algorithm>
 
@@ -52,11 +52,24 @@ namespace
    }
 }
 
+bool measuredVoices(const Params &p)
+{
+   const int ty = p.type == T_808 ? T_KICK : p.type == T_SYNTOM ? T_TOM : p.type == T_PERC ? T_CONGA : p.type;
+   return p.style != ST_SYN && findModel(p.style, ty, 1) && findModel(p.style, ty, 1)->variant == 1;
+}
+
 // one hit, before drive and levelling
 void renderMachine(const Params &p, std::vector<float> &out)
 {
    const int st = p.style, ty = p.type == T_808 ? T_KICK : p.type == T_SYNTOM ? T_TOM : p.type == T_PERC ? T_CONGA : p.type;
    const float *k = p.k;
+   const bool open = ty == T_HAT && k[2] > 0.65f;
+   if(const Model *m = findModel(st, open ? DM_OPEN_HAT : ty, p.model & 1))
+   {
+      const Shape s = { pow(2.0, (k[0] - 0.5) * 1.6), 2.0 * k[1], pow(5.0, k[2] - (open ? 0.8 : 0.5)), 0.25 + 1.5 * k[3], pow(3.0, k[4] - 0.5) };
+      renderModel(*m, s, p.seed, RATE, out);
+      return;
+   }
    const bool sampled = st == ST_DMX || st == ST_LINN, linn = st == ST_LINN;
    const double pm = pow(2.0, (k[0] - 0.5) * 1.6), sw = 2.0 * k[1], dm = pow(5.0, k[2] - 0.5), nm = 2.0 * k[3], tm = pow(3.0, k[4] - 0.5);
    auto pick = [&](double a808, double a909, double a606, double dmx, double lin)

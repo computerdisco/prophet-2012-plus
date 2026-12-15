@@ -123,7 +123,6 @@ void render(const Params &p, std::vector<float> &out)
       Params q = p; if(q.style == ST_SYN) q.style = ST_808;
       renderMachine(q, out);
       finish(k[5], out);
-      lowResolution(q.style, out);
       return;
    }
    if(p.model > 0 && p.type < T_808)
@@ -250,8 +249,9 @@ void kitPad(int style, int pad, unsigned roll, Params &p)
       return;
    }
    if(pad == 13 && (style == ST_909 || style == ST_606)) { p = Params(); p.style = style; randomise(T_CYMBAL, roll * 31 + 977u * pad, p); p.k[0] = 0.3f; }   // no cowbell there: a crash
-   if(pad == 1) { p.k[0] -= 0.18f; p.k[2] += 0.22f; }           // a second kick: lower and longer
-   if(pad == 3) { p.k[0] += 0.22f; p.k[4] += 0.12f; }           // a second snare: higher and brighter
+   p.model = pad == 1 || pad == 3;                              // the second kick and snare are the machine's other hit
+   if(pad == 1) p.k[0] -= 0.08f;
+   if(pad == 3) p.k[0] += 0.1f;
    if(pad == 6) p.k[2] = 0.45f;                                 // closed, pedal and open hat
    if(pad == 7) p.k[2] = 0.62f;
    if(pad == 8) p.k[2] = 0.85f;

@@ -3,5 +3,8 @@ build/
 dist/
 *.app/
 releases/
+build-personal/
+src/drumdata.h
+tools/measure_drums.cpp
 *.o
 *.d

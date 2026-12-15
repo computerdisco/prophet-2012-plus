@@ -35,6 +35,7 @@ namespace DS
    void render(const Params &p, std::vector<float> &out);
    void renderVoice(const Params &p, std::vector<float> &out);        // SYN voices 1..3 (drumvoices.cpp)
    void renderMachine(const Params &p, std::vector<float> &out);      // the machine styles (drummachines.cpp)
+   bool measuredVoices(const Params &p);                              // does this style and type have measured voices to switch between?
    void lowResolution(int style, std::vector<float> &d);
    // a whole kit of sixteen in one style; "roll" makes a different one each time
    void kitPad(int style, int pad, unsigned roll, Params &p);

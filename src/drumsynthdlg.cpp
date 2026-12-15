@@ -102,7 +102,8 @@ DrumSynthDlg::DrumSynthDlg(wxWindow *parent, Audio *audio, int pad, const DS::Pa
    ThemedButton *close = new ThemedButton(this, wxID_ANY, wxT("CLOSE"), wxDefaultPosition, wxSize(110, 38));
    m_voice = new ThemedButton(this, wxID_ANY, wxT("VOICE 1 OF 4"), wxDefaultPosition, wxSize(150, 38));
    m_voice->SetToolTip(wxT("Steps through four differently built voices of this drum (SYN style)."));
-   m_voice->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { if(m_p.style == DS::ST_SYN && m_p.type < DS::T_808) { m_p.model = (m_p.model + 1) % DS::NUM_MODELS; show(); } });
+   m_voice->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { if(m_p.style != DS::ST_SYN) { if(DS::measuredVoices(m_p)) { m_p.model = (m_p.model + 1) % 2; show(); } }
+      else if(m_p.type < DS::T_808) { m_p.model = (m_p.model + 1) % DS::NUM_MODELS; show(); } });
    b->Add(hear, 0, wxRIGHT, 10); b->Add(m_voice, 0, wxRIGHT, 10); b->Add(rnd, 0, wxRIGHT, 10); b->AddStretchSpacer(1); b->Add(send, 0, wxRIGHT, 10); b->Add(close);
    v->Add(b, 0, wxEXPAND | wxLEFT | wxRIGHT | wxBOTTOM, 14);
    hear->Bind(wxEVT_BUTTON, [this](wxCommandEvent &) { play(); });
@@ -139,8 +140,10 @@ void DrumSynthDlg::show(void)
    for(int i = 0; i < DS::NUM_MACROS; i++) m_macro[i]->SetValue((int)(m_p.k[i] * 100 + 0.5f));
    refreshLabels();
    const bool voices = m_p.style == DS::ST_SYN && m_p.type < DS::T_808;
-   m_voice->Enable(voices);
-   m_voice->SetLabel(voices ? wxString::Format(wxT("VOICE %d OF %d"), m_p.model + 1, DS::NUM_MODELS) : wxString(wxT("ONE VOICE")));
+   const bool two = DS::measuredVoices(m_p);
+   m_voice->Enable(voices || two);
+   m_voice->SetLabel(two ? wxString::Format(wxT("VOICE %d OF 2"), m_p.model % 2 + 1) :
+      voices ? wxString::Format(wxT("VOICE %d OF %d"), m_p.model + 1, DS::NUM_MODELS) : wxString(wxT("ONE VOICE")));
    m_building = false;
    rerender(true);
 }
