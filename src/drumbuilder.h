@@ -37,7 +37,8 @@ public:
    int keyFor(int i) const { return layout() == 0 ? 36 + i : 36 + (i % 8); }     // layers: pad i and pad i+8 share a key
    int layout() const;                                // 0: 16 hits split, 1: 8 hits x soft/hard (velocity switch), 2: velocity crossfade
    const Pad &pad(int i) const { return m_pad[i]; }
-   void padClicked(int i);
+   void padClicked(int i);                              // asks: synth or sound file
+   void padChooseFile(int i);
    void padCleared(int i);
    void padPreview(int i);
    void padFile(int i, const wxString &path);

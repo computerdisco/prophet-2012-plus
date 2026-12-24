@@ -115,7 +115,7 @@ public:
       Bind(wxEVT_MOTION, &DrumPad::OnMove, this);
       Bind(wxEVT_MOUSE_CAPTURE_LOST, [this](wxMouseCaptureLostEvent &) { m_maybeDrag = m_dragging = false; });
       Bind(wxEVT_RIGHT_DOWN, [this](wxMouseEvent &) { if(m_owner->pad(m_i).loaded()) m_owner->padCleared(m_i); });
-      SetToolTip(wxT("Click to choose a sound file, or drop one here. Drag a pad onto another to swap them. Right-click clears. SYNTH designs a synthesised hit for the pad, or reopens the one it made so you can tweak it."));
+      SetToolTip(wxT("Click to make a sound in the synth or choose a sound file. You can also drop a file here, drag a pad onto another to swap them, or right-click to clear."));
       // dropping files on one pad: the first goes here, the rest follow on the next pads
       struct DT : public wxFileDropTarget
       {
@@ -132,8 +132,7 @@ public:
 private:
    friend struct DT;
    DrumBuilder *m_owner; int m_i; bool m_hover; int m_dragFrom; int m_flash = 0;
-   wxRect playRect() const { return wxRect(8, GetClientSize().y - 26, 26, 20); }
-   wxRect synRect() const { return wxRect(GetClientSize().x - 56, GetClientSize().y - 26, 48, 20); }
+   wxRect playRect() const { return wxRect(8, GetClientSize().y - 28, 29, 22); }
    wxPoint m_downAt; bool m_maybeDrag = false, m_dragging = false;
    void OnUp(wxMouseEvent &e)
    {
@@ -154,9 +153,8 @@ private:
    {
       const DrumBuilder::Pad &p = m_owner->pad(m_i);
       if(p.loaded() && playRect().Contains(e.GetPosition())) { m_owner->padPreview(m_i); flash(); return; }
-      if(synRect().Contains(e.GetPosition())) { m_owner->padSynth(m_i); return; }
-      if(!p.loaded()) { m_owner->padClicked(m_i); return; }              // an empty pad: choose a file at once
-      m_downAt = e.GetPosition(); m_maybeDrag = true; if(!HasCapture()) CaptureMouse();   // a loaded pad: a click chooses, a drag onto another pad swaps
+      if(!p.loaded()) { m_owner->padClicked(m_i); return; }              // an empty pad: ask synth or file at once
+      m_downAt = e.GetPosition(); m_maybeDrag = true; if(!HasCapture()) CaptureMouse();   // a loaded pad: a click asks what to do, a drag onto another pad swaps
    }
    void OnPaint(wxPaintEvent &)
    {
@@ -208,20 +206,12 @@ private:
          Scope::beam(gc, tr, Scope::laser(), 0.8); Scope::beam(gc, bt, Scope::laser(), 0.8);
          // play key and the name
          wxGraphicsPath tri = gc->CreatePath(); wxRect pr = playRect();
-         tri.MoveToPoint(pr.x + 6, pr.y + 3); tri.AddLineToPoint(pr.x + 6, pr.y + 17); tri.AddLineToPoint(pr.x + 20, pr.y + 10); tri.CloseSubpath();
+         tri.MoveToPoint(pr.x + 6, pr.y + 3.3); tri.AddLineToPoint(pr.x + 6, pr.y + 18.7); tri.AddLineToPoint(pr.x + 21.4, pr.y + 11); tri.CloseSubpath();
          gc->SetPen(*wxTRANSPARENT_PEN); gc->SetBrush(wxBrush(wxColour(0xe8, 0xe8, 0xe0))); gc->FillPath(tri);
          gc->SetFont(Theme::baseFont(12, false), Theme::TEXT);
          wxString nm = p.name; double tw, th; gc->GetTextExtent(nm, &tw, &th);
-         while(nm.length() > 3 && tw > W - 64) { nm = nm.Left(nm.length() - 2); gc->GetTextExtent(nm + wxT("…"), &tw, &th); }
-         gc->DrawText(nm == p.name ? nm : nm + wxT("…"), 40, H - 26);
-      }
-      // the little "SYN" key: design a synthesised hit for this pad
-      {
-         wxRect sr = synRect();
-         gc->SetPen(*wxTRANSPARENT_PEN); gc->SetBrush(wxBrush(Theme::accentColour(Theme::ACCENT_TEAL).ChangeLightness(m_hover ? 100 : 85))); gc->DrawRectangle(sr.x, sr.y, sr.width, sr.height);
-         gc->SetFont(Theme::baseFont(11, true), wxColour(0x06, 0x1a, 0x1a));
-         double tw, th; gc->GetTextExtent(wxT("SYNTH"), &tw, &th);
-         gc->DrawText(wxT("SYNTH"), sr.x + (sr.width - tw) / 2, sr.y + (sr.height - th) / 2);
+         while(nm.length() > 3 && tw > W - 50) { nm = nm.Left(nm.length() - 2); gc->GetTextExtent(nm + wxT("…"), &tw, &th); }
+         gc->DrawText(nm == p.name ? nm : nm + wxT("…"), 41, H - 26);
       }
       delete gc;
    }
@@ -249,10 +239,10 @@ DrumBuilder::DrumBuilder(wxWindow *parent, MyPanel *main, Proph2000 *proph, Audi
    ThemedButton *sort = new ThemedButton(this, wxID_ANY, wxT("Sort by drum type"), wxDefaultPosition, wxSize(170, 32));
    ThemedButton *clear = new ThemedButton(this, wxID_ANY, wxT("Clear all"), wxDefaultPosition, wxSize(110, 32));
    ThemedButton *synkit = new ThemedButton(this, wxID_ANY, wxT("Synthesise a kit"), wxDefaultPosition, wxSize(170, 32));
-   synkit->SetToolTip(wxT("Fills the pads with a synthesised kit: choose Synth, 808, 909, TR-606, DMX or LinnDrum style. Choose again for a variation. Each pad's SYNTH key tweaks its hit."));
+   synkit->SetToolTip(wxT("Fills the pads with a synthesised kit: choose Synth, 808, 909, TR-606, DMX or LinnDrum style. Choose again for a variation. Click a pad to tweak its hit."));
    ThemedButton *synone = new ThemedButton(this, wxID_ANY, wxT("Synthesise a sound"), wxDefaultPosition, wxSize(190, 32));
    synkit->SetName(wxT("accent-teal")); synone->SetName(wxT("accent-teal"));
-   synone->SetToolTip(wxT("Designs one synthesised hit for the first empty pad. To choose the pad yourself, press 'Synthesise a hit' inside an empty pad."));
+   synone->SetToolTip(wxT("Designs one synthesised hit for the first empty pad. To choose the pad yourself, click it."));
    sort->SetToolTip(wxT("Re-orders the pads: kick, snare, rim, clap, hats, toms, ride, crash, percussion."));
    top->Add(folder, 0, wxRIGHT, 10); top->Add(files, 0, wxRIGHT, 10); top->Add(synkit, 0, wxRIGHT, 10); top->Add(synone, 0, wxRIGHT, 10); top->Add(sort, 0, wxRIGHT, 10); top->Add(clear, 0);
    v->Add(top, 0, wxLEFT | wxRIGHT | wxBOTTOM, 16);
@@ -381,7 +371,39 @@ void DrumBuilder::padFile(int i, const wxString &path)
    refreshAll();
 }
 
+// a click on a pad: a small window with the two ways to fill it (and, for a full pad, play and clear)
 void DrumBuilder::padClicked(int i)
+{
+   enum { DO_SYNTH = wxID_HIGHEST + 50, DO_FILE, DO_PLAY, DO_CLEAR };
+   const bool full = m_pad[i].loaded();
+   wxDialog dlg(this, wxID_ANY, wxString::Format(wxT("Pad %d  -  %s"), i + 1, keyName(keyFor(i))), wxDefaultPosition, wxDefaultSize, wxCAPTION | wxCLOSE_BOX);
+   dlg.SetBackgroundColour(Theme::PANEL);
+   wxBoxSizer *v = new wxBoxSizer(wxVERTICAL);
+   wxStaticText *what = new wxStaticText(&dlg, wxID_ANY, full ? m_pad[i].name : wxString(wxT("Empty pad")), wxDefaultPosition, wxSize(260, -1), wxALIGN_CENTRE_HORIZONTAL | wxST_ELLIPSIZE_END);
+   what->SetFont(Theme::baseFont(14, true)); what->SetForegroundColour(Theme::TEXT);
+   v->Add(what, 0, wxEXPAND | wxLEFT | wxRIGHT | wxTOP, 18);
+   auto add = [&](int id, const wxString &label, const wxString &accent)
+   {
+      ThemedButton *b = new ThemedButton(&dlg, id, label, wxDefaultPosition, wxSize(260, 42));
+      if(!accent.empty()) b->SetName(accent);
+      v->Add(b, 0, wxLEFT | wxRIGHT | wxTOP, 12);
+      b->Bind(wxEVT_BUTTON, [this, &dlg, i, id](wxCommandEvent &) { if(id == DO_PLAY) padPreview(i); else dlg.EndModal(id); });
+   };
+   add(DO_SYNTH, m_pad[i].synth ? wxT("Edit in the synth") : wxT("Synthesise a sound"), wxT("accent-teal"));
+   add(DO_FILE, wxT("Choose a sound file..."), wxT("accent-gold"));
+   if(full) { add(DO_PLAY, wxT("Play"), wxEmptyString); add(DO_CLEAR, wxT("Clear pad"), wxEmptyString); }
+   add(wxID_CANCEL, wxT("Cancel"), wxEmptyString);
+   v->AddSpacer(18);
+   dlg.SetSizerAndFit(v);
+   dlg.CentreOnParent();
+   dlg.Bind(wxEVT_CHAR_HOOK, [&dlg](wxKeyEvent &e) { if(e.GetKeyCode() == WXK_ESCAPE) dlg.EndModal(wxID_CANCEL); else e.Skip(); });
+   const int got = dlg.ShowModal();
+   if(got == DO_SYNTH) padSynth(i);
+   else if(got == DO_FILE) padChooseFile(i);
+   else if(got == DO_CLEAR) padCleared(i);
+}
+
+void DrumBuilder::padChooseFile(int i)
 {
    wxFileDialog fd(this, wxString::Format(wxT("Sound for pad %d"), i + 1), wxEmptyString, wxEmptyString, wxT("Sound files (*.wav;*.aif;*.aiff)|*.wav;*.WAV;*.aif;*.AIF;*.aiff;*.AIFF;*.aifc"), wxFD_OPEN | wxFD_MULTIPLE);
    if(fd.ShowModal() != wxID_OK) return;
