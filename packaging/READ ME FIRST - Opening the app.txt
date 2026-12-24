@@ -4,12 +4,12 @@ PROPHET 2012 PLUS: OPENING IT THE FIRST TIME
 The first time you open the app, your Mac will probably stop it with a
 message like:
 
-   "Prophet 2012 Plus" cannot be opened because the developer cannot be
+   "Prophet 2012 Plus v2.1" cannot be opened because the developer cannot be
    verified.
 
 or:
 
-   "Prophet 2012 Plus" is damaged and can't be opened.
+   "Prophet 2012 Plus v2.1" is damaged and can't be opened.
 
 Nothing is wrong with the download. macOS shows this for any app that has not
 been "notarised" by Apple, which needs a paid developer account. The app is
@@ -19,13 +19,13 @@ steps below ONCE.
 
 1. Put the app in your Applications folder
 ------------------------------------------
-Open the disk image, then drag "Prophet 2012 Plus" onto the Applications
+Open the disk image, then drag "Prophet 2012 Plus v2.1" onto the Applications
 shortcut next to it. (You can keep it anywhere, but Applications is tidiest.)
 
 
 2. Try to open it (it will be blocked, that is expected)
 ---------------------------------------------------------
-Double-click "Prophet 2012 Plus" in your Applications folder. When the
+Double-click "Prophet 2012 Plus v2.1" in your Applications folder. When the
 warning appears, click "Done" (or "OK"). Do not move it to the Bin.
 
 
@@ -36,7 +36,7 @@ macOS 13 (Ventura) and newer, including Sequoia:
    a. Open System Settings.
    b. Choose Privacy & Security.
    c. Scroll down to the Security section. You will see a line saying
-      "Prophet 2012 Plus" was blocked.
+      "Prophet 2012 Plus v2.1" was blocked.
    d. Click "Open Anyway", then enter your Mac password or use Touch ID.
    e. Click "Open" when asked.
 
@@ -53,7 +53,7 @@ This is the same protection, triggered by the way your browser downloaded the
 file. Open Terminal (Applications > Utilities > Terminal), paste this line,
 press Return, then open the app again:
 
-   xattr -dr com.apple.quarantine "/Applications/Prophet 2012 Plus.app"
+   xattr -dr com.apple.quarantine "/Applications/Prophet 2012 Plus v2.1.app"
 
 If you kept the app somewhere else, change the path to match.
 
@@ -77,11 +77,17 @@ the .dmg file.
 If you cannot download it again, these two lines in Terminal repair a damaged
 copy (they make the program runnable again and re-sign it on your own Mac):
 
-   chmod +x "/Applications/Prophet 2012 Plus.app/Contents/MacOS/Prophet2012"
-   codesign --force --deep --sign - "/Applications/Prophet 2012 Plus.app"
+   chmod +x "/Applications/Prophet 2012 Plus v2.1.app/Contents/MacOS/Prophet2012"
+   codesign --force --deep --sign - "/Applications/Prophet 2012 Plus v2.1.app"
 
 If your copy has a different name, change the path to match. Then use "Open
 Anyway" as described above.
+
+
+If you allowed it but nothing happens
+-------------------------------------
+Open Activity Monitor and force quit anything called "Prophet2012", restart
+your Mac, run the xattr line above, then open the app again.
 
 
 Still stuck?

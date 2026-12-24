@@ -4,11 +4,7 @@
 
 namespace DS
 {
-#ifdef P2K_PERSONAL_DRUMS
-#include "drumdata.h"      // measured drum hits: personal build only, never published (see .gitignore)
-#else
-static const Model MODELS[1] = { { 255 } };    // the public build has none: the machine styles use their built-in recipes
-#endif
+#include "drumdata.h"      // figures measured from our own drum-machine recordings (tools/measure_drums.cpp)
 
 const Model *findModel(int style, int type, int variant)
 {

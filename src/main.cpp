@@ -65,7 +65,7 @@ using namespace std;
 
 IMPLEMENT_APP(MyApp)
 
-#define WINDOW_TITLE wxT("Prophet 2012 Plus")
+#define WINDOW_TITLE wxT("Prophet 2012 Plus v2.1")
 
 
 typedef enum

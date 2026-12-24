@@ -9,6 +9,7 @@ Editor and librarian for the Sequential Circuits Prophet 2000 and 2002 samplers,
 | `tests/` | Standalone tests for the disk formats, DSP and file writers |
 | `tools/` | `build_deps.sh`, icon rendering; `tools/studio440/` holds hardware probes for the 440 |
 | `docs/` | User manual, operation manual (HTML, PDF, screenshots), working notes; `docs/original/` the original manual |
+| `CHANGELOG.md` | What changed in each version |
 | `packaging/` | Icon, Info.plist, the "Read Me First" note shipped in the DMG |
 | `releases/` | Built DMGs (not tracked by git) |
 | `attic/` | Original source files that are not part of the build |

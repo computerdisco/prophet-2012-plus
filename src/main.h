@@ -12,11 +12,7 @@
    #define MAIN_WINDOW_HEIGHT 705
 #endif
 
-#ifdef P2K_PERSONAL_DRUMS
-#define VERSION_STR "Version 2.1 (personal build)"
-#else
-#define VERSION_STR "Version 2.0"
-#endif
+#define VERSION_STR "Version 2.1"
 
 
 class MyThread;
